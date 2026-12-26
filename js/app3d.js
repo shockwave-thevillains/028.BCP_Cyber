@@ -16,7 +16,7 @@ const TAGS = { wajib: ["W", "t-w", ""], soa: ["A", "t-s", "s"], bp: ["BP", "t-b"
 const ZN = Object.fromEntries(ZONES.map((z) => [z.key, z]));
 
 /* ---------------- layout ---------------- */
-const POS = { hq: [-18, -10], cloud: [2, -12], dr: [36, -12], vault: [16, -15], gateway: [0, 17], cicd: [-14, 9], soc: [14, 1], vendor: [-42, 4], cs: [-24, -1] };
+const POS = { hq: [-18, -10], cloud: [2, -12], dr: [33, -12], vault: [16, -15], gateway: [0, 17], cicd: [-14, 9], soc: [14, 1], vendor: [-38, 4], cs: [-24, -1] };
 const RING = { hq: 6, cloud: 7.5, dr: 6, vault: 3.8, gateway: 5, cicd: 4.5, soc: 4.3, vendor: 6.5, cs: 4 };
 const TOP = { hq: 15, cloud: 11, dr: 7, vault: 5, gateway: 7, cicd: 6, soc: 7, vendor: 6, cs: 6 };
 const PHONE = [-5, 3];
@@ -41,7 +41,7 @@ scene.background = new THREE.Color(DAY.bg);
 scene.fog = new THREE.Fog(DAY.bg, 130, 240);
 const camera = new THREE.PerspectiveCamera(30, 1, 0.5, 600);
 const CAM0 = new THREE.Vector3(62, 56, 70), TGT0 = new THREE.Vector3(-2, 0, 0);
-camera.position.copy(CAM0);
+camera.position.copy(CAM0); camera.lookAt(TGT0);
 let controls = null;
 if (renderer) {
   controls = new OrbitControls(camera, renderer.domElement);
@@ -71,8 +71,8 @@ function plinth(cx, cz, w, d, topCol = 0xe4ddc8) {
   const t = mesh(new THREE.BoxGeometry(w, 0.4, d), mat(topCol), cx, -0.2, cz, scene, false); t.receiveShadow = true;
 }
 plinth(-4, 0, 54, 46);
-plinth(36, -12, 14, 16, 0xdfe3d3);
-plinth(-42, 4, 12, 18, 0xe3dccb);
+plinth(33, -12, 14, 16, 0xdfe3d3);
+plinth(-38, 4, 12, 18, 0xe3dccb);
 // label pads
 function flat(w, d, c, x, z, y = 0.02) { const o = mesh(new THREE.PlaneGeometry(w, d), mat(c), x, y, z, scene, false); o.rotation.x = -Math.PI / 2; return o; }
 flat(10, 10, 0xd3dcb9, PHONE[0], PHONE[1]); // plaza lawn
@@ -99,11 +99,12 @@ function tree(x, z, s = 1) {
 }
 for (let z = 20; z > -2; z -= 4) { tree(-2, z, 0.9); tree(2, z, 0.9); }
 for (let x = -26; x < 20; x += 5) if (Math.abs(x) > 3) tree(x, -6.3, 0.8);
-for (const [x, z] of [[-29, 10], [-29, 20], [19, 20], [19, 10], [-8, -20], [8, 20], [33, -5], [39, -19], [-38, -3], [-46, 11]]) tree(x, z, 1.1);
+for (const [x, z] of [[-29, 10], [-29, 20], [19, 20], [19, 10], [-8, -20], [8, 20], [30, -5], [36, -19], [-34, -3], [-42, 11]]) tree(x, z, 1.1);
 
 /* ---------------- buildings ---------------- */
 const groups = {}, tintables = {};
-function zg(key, at = POS[key]) { const g = new THREE.Group(); g.position.set(at[0], 0, at[1]); scene.add(g); groups[key] = g; tintables[key] = tintables[key] || []; return g; }
+const zoneGroupsAll = {};
+function zg(key, at = POS[key]) { const g = new THREE.Group(); g.position.set(at[0], 0, at[1]); scene.add(g); groups[key] = g; tintables[key] = tintables[key] || []; (zoneGroupsAll[key] = zoneGroupsAll[key] || []).push(g); return g; }
 const tint = (key, o) => { o.material = o.material.clone(); tintables[key].push(o); return o; };
 function windows(w, h, d, x, y, z, parent, rows, step = 1.3) {
   for (let i = 0; i < rows; i++) box(w + 0.1, 0.4, d + 0.1, C.glass, x, y + 0.6 + i * step, z, parent);
@@ -246,6 +247,22 @@ for (const z of ZONES) {
   r.rotation.x = -Math.PI / 2; rings[z.key] = r;
 }
 
+/* material per zona supaya bisa diredupkan saat proses dipilih */
+const zoneMats = {};
+for (const [key, gs] of Object.entries(zoneGroupsAll)) {
+  zoneMats[key] = [];
+  for (const g of gs) g.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); zoneMats[key].push(o.material); } });
+}
+let dimState = "";
+function dimZones(lit) {
+  const k = lit ? lit.join(",") : "";
+  if (k === dimState) return; dimState = k;
+  for (const [key, ms] of Object.entries(zoneMats)) {
+    const on = !lit || lit.includes(key);
+    for (const m of ms) { m.transparent = !on; m.opacity = on ? 1 : 0.22; m.depthWrite = on; m.needsUpdate = true; }
+  }
+}
+
 /* data links */
 function arc(A, B, h) { const M = A.clone().add(B).multiplyScalar(0.5); M.y += h; return new THREE.QuadraticBezierCurve3(A, M, B); }
 const P3 = (k, dy = 0) => new THREE.Vector3(POS[k][0], TOP[k] + dy - 2, POS[k][1]);
@@ -277,13 +294,22 @@ const alarm = new THREE.PointLight(0xff5a3c, 0, 34); scene.add(alarm);
 
 /* ---------------- UI ---------------- */
 const labels = $("labels"), markers = {};
+let svg = null; const leaders = {};
+if (document.createElementNS) {
+  svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.id = "leaders"; labels.appendChild(svg);
+}
 const zoneList = $("zoneList"), procList = $("procList");
 for (const z of ZONES) {
   const li = document.createElement("li"); li.dataset.k = z.key;
   li.innerHTML = `<span class="n">${z.id}</span><span><b>${esc(z.name)}</b><small>${esc(z.ref)}</small></span>`;
   li.onclick = () => focusZone(z.key); zoneList.appendChild(li);
-  const m = document.createElement("div"); m.className = "mk"; m.textContent = z.id; m.title = z.name;
+  const m = document.createElement("div"); m.className = "mk pill"; m.title = z.name;
+  m.innerHTML = `<span class="num">${z.id}</span>${esc(z.name)}`;
   m.onclick = () => focusZone(z.key); labels.appendChild(m); markers[z.key] = m;
+  if (svg) {
+    const ln = document.createElementNS("http://www.w3.org/2000/svg", "line"), c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("r", "3"); svg.appendChild(ln); svg.appendChild(c); leaders[z.key] = { ln, c };
+  }
 }
 for (const pr of PROCESSES) {
   const li = document.createElement("li"); li.dataset.k = pr.key;
@@ -332,7 +358,7 @@ $("btnLight").onclick = () => {
   scene.background.setHex(L.bg); scene.fog.color.setHex(L.bg); sun.color.setHex(L.sun); sun.intensity = L.sunI; hemi.intensity = L.hemi;
   $("btnLight").textContent = S.day ? "☀ Siang" : "☾ Malam";
 };
-$("btnPanel").onclick = () => $("simPanel").classList.toggle("hidden");
+$("btnPanel").onclick = () => { $("simPanel").classList.toggle("hidden"); resize(); };
 document.querySelectorAll("#tabs button").forEach((b) => {
   b.onclick = () => { S.filter = b.dataset.f; document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b)); update(); };
 });
@@ -378,6 +404,11 @@ function paintFocus() {
     zoneList.querySelector(`li[data-k="${z.key}"]`).classList.toggle("sel", f && f.type === "zone" && f.key === z.key);
   }
   procList.querySelectorAll("li").forEach((li) => li.classList.toggle("sel", !!f && f.type === "proc" && li.dataset.k === f.key));
+  dimZones(f && f.type === "proc" ? lit : null);
+  for (const z of ZONES) if (leaders[z.key]) {
+    const on = (S.filter === "all" || z.std.includes(S.filter)) && (!lit || lit.includes(z.key));
+    leaders[z.key].ln.setAttribute("class", on ? "" : "dim"); leaders[z.key].c.setAttribute("class", on ? "" : "dim");
+  }
 }
 
 /* ---------------- update ---------------- */
@@ -408,7 +439,7 @@ function update() {
     const st = !pr.affected ? `<span class="st na">tidak terdampak</span>` : pr.rtoOk && pr.rpoOk ? `<span class="st ok">pulih ${fmtJam(pr.rec)} ✓</span>` : `<span class="st bad">pulih ${fmtJam(pr.rec)} ✗</span>`;
     li.innerHTML = `<div class="h"><b>${esc(pr.name)}</b>${st}</div>
       <div class="kv"><span>RTO ${fmtJam(pr.rto)}</span><span>RPO ${pr.rpo == null ? "–" : fmtJam(pr.rpo)}</span><span>MTPD ${fmtJam(pr.mtpd)}</span></div>
-      <div class="deps">Aset: ${pr.deps.map((d) => ZN[d].id).join(" · ")}</div>`;
+      <div class="deps">${pr.deps.map((d) => `<span class="zc${pr.affected && R.hit.includes(d) ? " hit" : ""}"><i>${ZN[d].id}</i>${esc(ZN[d].name)}</span>`).join("")}</div>`;
   }
   for (const z of ZONES) {
     const L = lvl(R.health[z.key]);
@@ -453,7 +484,15 @@ function endRun() {
 const v3 = new THREE.Vector3();
 function resize() {
   const w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
-  camera.aspect = w / h; camera.updateProjectionMatrix();
+  // bingkai maket di ruang kosong di antara panel kiri dan kanan
+  const desk = (window.innerWidth || w) > 900;
+  const lw = desk && !$("zonePanel").classList.contains("hidden") ? 330 : 0;
+  const rw = desk && !$("simPanel").classList.contains("hidden") ? 360 : 0;
+  const free = Math.max(320, w - lw - rw), cx = lw + free / 2;
+  camera.aspect = w / h;
+  camera.zoom = Math.min(1, Math.max(0.45, free / (w * 0.95)));
+  camera.setViewOffset(w, h, -(cx - w / 2), desk ? -28 : 0, w, h);
+  camera.updateProjectionMatrix();
   if (renderer) { renderer.setSize(w, h, false); renderer.domElement.style.width = w + "px"; renderer.domElement.style.height = h + "px"; }
 }
 window.addEventListener("resize", resize);
@@ -506,17 +545,43 @@ function frame() {
     drawScreen(active ? "down" : "warn");
   } else drawScreen("ok");
 
-  const rect = stage.getBoundingClientRect();
-  for (const z of ZONES) {
-    v3.set(POS[z.key][0], TOP[z.key] + 1.5, POS[z.key][1]).project(camera);
-    const m = markers[z.key];
-    if (v3.z > 1) { m.style.display = "none"; continue; }
-    m.style.display = "flex";
-    m.style.left = rect.left + (v3.x * 0.5 + 0.5) * rect.width + "px";
-    m.style.top = rect.top + window.scrollY + (-v3.y * 0.5 + 0.5) * rect.height + "px";
-  }
+  camera.updateMatrixWorld(); layoutLabels();
   if (renderer) renderer.render(scene, camera);
   requestAnimationFrame(frame);
+}
+/* label: titik jangkar di atap gedung, pil nama di atasnya, tidak saling tumpuk */
+const labelW = {};
+function layoutLabels() {
+  const rect = stage.getBoundingClientRect(), oy = rect.top + (window.scrollY || 0), ox = rect.left;
+  const items = [];
+  for (const z of ZONES) {
+    v3.set(POS[z.key][0], TOP[z.key], POS[z.key][1]).project(camera);
+    const m = markers[z.key];
+    if (v3.z > 1) { m.style.display = "none"; if (leaders[z.key]) leaders[z.key].ln.style.display = leaders[z.key].c.style.display = "none"; continue; }
+    const ax = ox + (v3.x * 0.5 + 0.5) * rect.width, ay = oy + (-v3.y * 0.5 + 0.5) * rect.height;
+    const w = labelW[z.key] || (labelW[z.key] = m.offsetWidth || 34 + z.name.length * 6.6);
+    items.push({ k: z.key, ax, ay, x: ax, y: ay - 26, w: w + 6, h: 28 });
+  }
+  // tempatkan dari yang paling bawah di layar; label yang bertabrakan didorong ke atas
+  items.sort((a, b) => b.ay - a.ay);
+  const placed = [];
+  for (const it of items) {
+    for (let guard = 0; guard < 30; guard++) {
+      const hit = placed.find((p) => Math.abs(p.x - it.x) < (p.w + it.w) / 2 && Math.abs(p.y - it.y) < it.h);
+      if (!hit) break;
+      it.y = hit.y - it.h;
+    }
+    placed.push(it);
+  }
+  for (const it of items) {
+    const m = markers[it.k]; m.style.display = "flex"; m.style.left = it.x + "px"; m.style.top = it.y + "px";
+    const L = leaders[it.k];
+    if (L) {
+      L.ln.style.display = L.c.style.display = "";
+      L.ln.setAttribute("x1", it.ax); L.ln.setAttribute("y1", it.ay); L.ln.setAttribute("x2", it.x); L.ln.setAttribute("y2", it.y);
+      L.c.setAttribute("cx", it.ax); L.c.setAttribute("cy", it.ay);
+    }
+  }
 }
 resize(); update(); requestAnimationFrame(frame);
 window.__maket = { S, R: () => R, scene, update }; // untuk uji otomatis

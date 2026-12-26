@@ -5,24 +5,24 @@ export const COMPANY = { name: "PT Aplikasi Kita", app: "aplikasi Kita", note: "
 
 /* Zona = lokasi/aset di maket 3D */
 export const ZONES = [
-  { id: "01", key: "hq", name: "Kantor Pusat & Tim Krisis", std: ["iso22301"], tipe: "wajib",
-    ref: "ISO 22301 5.3, 8.2.2, 8.4.2", desc: "Tempat BIA disusun dan tim krisis dipimpin. Prioritas pemulihan diputuskan di sini." },
-  { id: "02", key: "cloud", name: "Cloud Region Utama", std: ["iso27001"], tipe: "soa",
+  { id: "01", key: "hq", name: "Kantor Pusat", std: ["iso22301"], tipe: "wajib",
+    ref: "ISO 22301 5.3, 8.2.2, 8.4.2", desc: "Kantor pusat dan tim krisis. BIA disusun dan tim krisis dipimpin di sini. Prioritas pemulihan diputuskan di sini." },
+  { id: "02", key: "cloud", name: "Cloud Utama", std: ["iso27001"], tipe: "soa",
     ref: "ISO 27001 A.5.23, A.8.14", desc: "Backend aplikasi dan database pelanggan berjalan di sini." },
-  { id: "03", key: "dr", name: "Cloud Region Cadangan (DR)", std: ["iso27001", "iso22301"], tipe: "soa",
+  { id: "03", key: "dr", name: "Cloud Cadangan (DR)", std: ["iso27001", "iso22301"], tipe: "soa",
     ref: "ISO 27001 A.5.30; ISO 22301 8.3", desc: "Region kedua di lokasi berbeda. Siap atau tidaknya menentukan RTO tercapai." },
   { id: "04", key: "vault", name: "Brankas Backup", std: ["iso27001", "nist"], tipe: "soa",
     ref: "ISO 27001 A.8.13; NIST CSF PR.DS-11, RC.RP-03", desc: "Backup database. Jeda backup menentukan RPO, salinan immutable melindungi dari ransomware." },
   { id: "05", key: "gateway", name: "API Gateway", std: ["iso27001", "nist"], tipe: "soa",
     ref: "ISO 27001 A.8.6, A.8.20; NIST CSF PR.IR-03/04", desc: "Gerbang semua permintaan dari aplikasi di ponsel pengguna. Sasaran DDoS." },
-  { id: "06", key: "cicd", name: "CI/CD & Rilis Aplikasi", std: ["iso27001"], tipe: "soa",
+  { id: "06", key: "cicd", name: "CI/CD & Rilis", std: ["iso27001"], tipe: "soa",
     ref: "ISO 27001 A.8.31, A.8.32", desc: "Jalur build dan rilis ke toko aplikasi. Penentu cepatnya hotfix dan rollback." },
-  { id: "07", key: "soc", name: "SOC (Pusat Respons)", std: ["nist", "iso27001"], tipe: "bp",
-    ref: "NIST CSF RS.MA, RS.MI; SP 800-61r3; ISO 27001 A.5.26, A.5.29", desc: "Mendeteksi, menahan, dan memberantas insiden." },
-  { id: "08", key: "vendor", name: "Vendor Pembayaran & OTP", std: ["iso22301", "iso27001"], tipe: "wajib",
+  { id: "07", key: "soc", name: "SOC", std: ["nist", "iso27001"], tipe: "bp",
+    ref: "NIST CSF RS.MA, RS.MI; SP 800-61r3; ISO 27001 A.5.26, A.5.29", desc: "Pusat respons insiden: mendeteksi, menahan, dan memberantas serangan." },
+  { id: "08", key: "vendor", name: "Vendor Bayar & OTP", std: ["iso22301", "iso27001"], tipe: "wajib",
     ref: "ISO 22301 8.1, 8.6; ISO 27001 A.5.19–A.5.22", desc: "Payment gateway dan penyedia SMS OTP. Kalau mereka jatuh, login dan pembayaran ikut jatuh." },
-  { id: "09", key: "cs", name: "Layanan Pelanggan & Komunikasi", std: ["iso22301", "nist"], tipe: "wajib",
-    ref: "ISO 22301 8.4.3; NIST CSF RS.CO, RC.CO", desc: "Pusat kontak, status page, dan notifikasi ke pengguna serta regulator." },
+  { id: "09", key: "cs", name: "Layanan Pelanggan", std: ["iso22301", "nist"], tipe: "wajib",
+    ref: "ISO 22301 8.4.3; NIST CSF RS.CO, RC.CO", desc: "Pusat kontak dan komunikasi krisis: status page, notifikasi ke pengguna serta regulator." },
 ];
 
 /* Proses bisnis kritis hasil BIA (contoh). Waktu dalam jam. */
