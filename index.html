@@ -6,45 +6,45 @@
 <title>BCP Quest: Bertahan dari Serangan Siber</title>
 <style>
 :root{
-  --bg:#0f1424;--panel:#182038;--panel2:#202a48;--ink:#e8ecf7;--muted:#9aa6c4;
-  --wajib:#ef6b5b;--soa:#f2b544;--bp:#4fc3a1;--accent:#7aa2ff;--ok:#4fc3a1;--bad:#ef6b5b;
+  --bg:#f5f0e4;--panel:#fffdf7;--panel2:#f1ebdc;--ink:#26302a;--muted:#6b7366;--line:#e2d9c4;
+  --wajib:#c4553f;--soa:#c98a1b;--bp:#3c8a68;--accent:#2f6f5e;--ok:#3c8a68;--bad:#c4553f;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-header{padding:16px 20px;background:linear-gradient(135deg,#1d2a55,#0f1424);border-bottom:1px solid #2a3560;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:16px 20px;background:linear-gradient(135deg,#e3eedd,#f5f0e4);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{font-size:1.2rem;margin:0}
 header .sub{color:var(--muted);font-size:.85rem}
 .score{background:var(--panel2);padding:6px 12px;border-radius:999px;font-weight:600}
 main{max-width:860px;margin:0 auto;padding:20px}
-.card{background:var(--panel);border:1px solid #2a3560;border-radius:14px;padding:18px;margin-bottom:16px}
+.card{background:var(--panel);box-shadow:0 1px 3px rgba(60,50,20,.06);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .chapter{cursor:pointer;transition:transform .15s,border-color .15s}
 .chapter:hover{transform:translateY(-2px);border-color:var(--accent)}
 .chapter h3{margin:.2em 0}
 .chapter .badge{font-size:.75rem;color:var(--muted)}
 .done{color:var(--ok);font-weight:600}
-button{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:10px 14px;background:var(--panel2);color:var(--ink);border:1px solid #33406b}
+button{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:10px 14px;background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 button:hover{border-color:var(--accent)}
-button.primary{background:var(--accent);color:#0b1020;font-weight:700;border:none}
+button.primary{background:var(--accent);color:#fff;font-weight:700;border:none}
 .opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .opts button{text-align:left}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;color:#0b1020}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;color:#fff}
 .t-wajib{background:var(--wajib)}.t-soa{background:var(--soa)}.t-bp{background:var(--bp)}
-.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;background:#11182e;border-left:4px solid var(--accent)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f7f2e6;border-left:4px solid var(--accent)}
 .feedback.good{border-color:var(--ok)}.feedback.bad{border-color:var(--bad)}
 .meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
 .meter{background:var(--panel2);border-radius:10px;padding:10px}
 .meter .lbl{font-size:.78rem;color:var(--muted)}
 .meter .val{font-size:1.15rem;font-weight:700}
-.bar{height:8px;background:#0b1020;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar{height:8px;background:#e6dfcd;border-radius:99px;overflow:hidden;margin-top:6px}
 .bar>div{height:100%;background:var(--ok);transition:width .4s}
 .clock{font-family:ui-monospace,monospace;color:var(--soa)}
 .muted{color:var(--muted)}
 .ref{font-size:.82rem;color:var(--muted);margin-top:6px}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
-td,th{padding:8px;border-bottom:1px solid #2a3560;text-align:left;vertical-align:top}
-.progress{height:6px;background:#0b1020;border-radius:99px;margin:8px 0 14px}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.progress{height:6px;background:#e6dfcd;border-radius:99px;margin:8px 0 14px}
 .progress>div{height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.85rem}
 .hidden{display:none}
@@ -173,6 +173,7 @@ function home(){
     ${chap("sort","Bab 1: Wajib atau Best Practice?",SORT_CARDS.length+" kartu. Tebak jenis aturannya.",d.sort)}
     ${chap("sim","Bab 2: Simulasi Ransomware","Jadi koordinator BCM. Kejar RTO 8 jam.",d.sim)}
     ${chap("audit","Bab 3: Mode Auditor",AUDIT.length+" bukti audit. Sesuai, ketidaksesuaian, atau OFI?",d.audit)}
+    <a class="card chapter" href="simulasi-3d.html" style="text-decoration:none;color:inherit;display:block"><div class="badge">Baru · 3D</div><h3>Bab 4: Maket Kota Tangguh 3D</h3><div class="muted">Atur kebijakan BCP, jalankan skenario serangan, lihat dampaknya di maket 3D.</div></a>
   </div>
   <div class="row"><button onclick="if(confirm('Hapus semua progres?')){st={score:0,done:{}};save();home();}">Reset progres</button></div>
   <p class="ref">Konten berdasarkan ISO 22301:2019 (+Amd 1:2024), ISO/IEC 27001:2022, ISO/IEC 27031:2025, NIST SP 800-34 Rev.1, NIST CSF 2.0, NIST SP 800-184, NIST SP 800-61 Rev.3. Isi requirement ISO diparafrasekan, bukan kutipan teks resmi. Perusahaan di simulasi fiktif. Analisis lengkap: <a href="https://github.com/shockwave-thevillains/028.BCP_Cyber/blob/main/analisis-requirement.md" target="_blank" rel="noopener">analisis-requirement.md</a>.</p>`;
