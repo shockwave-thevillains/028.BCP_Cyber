@@ -1,0 +1,22 @@
+/* Tambahan gaya untuk maket perusahaan aplikasi digital */
+.left.wide{width:270px;max-height:calc(100vh - 100px);overflow:auto}
+.ltabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#f1ebdc;border-radius:8px;padding:3px;margin-bottom:10px}
+.ltabs button{font:inherit;font-size:.8rem;border:none;background:transparent;border-radius:6px;padding:6px;cursor:pointer;color:var(--ink)}
+.ltabs button.on{background:var(--dark);color:#fff}
+.lhint{font-size:.75rem;color:var(--muted);margin:0 0 8px}
+.procs{list-style:none;margin:0;padding:0}
+.procs li{padding:9px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent;margin-bottom:4px;background:#fff}
+.procs li:hover,.procs li.sel{border-color:var(--green)}
+.procs li .h{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.procs li b{font-size:.86rem}
+.procs .st{font:600 10px var(--mono);padding:2px 6px;border-radius:5px;white-space:nowrap}
+.procs .st.ok{background:#e3efe7;color:var(--ok)}.procs .st.bad{background:#f8e2dc;color:var(--bad)}.procs .st.na{background:#eee8da;color:var(--muted)}
+.procs .kv{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.procs .kv span{font:10px var(--mono);background:#f1ebdc;border-radius:4px;padding:1px 5px;color:#55594f}
+.procs .deps{font-size:.7rem;color:var(--muted);margin-top:4px}
+.seg3{grid-template-columns:repeat(3,1fr)}
+.lever .stepv{font-variant-numeric:tabular-nums}
+.lgrp{font:600 10px var(--mono);letter-spacing:.1em;color:var(--muted);margin:14px 0 2px}
+.note a{color:var(--green)}
+.hint{left:298px}
+@media (max-width:900px){.left.wide{width:auto;max-height:none}}

@@ -8,7 +8,8 @@ Bahan belajar audit Business Continuity (BCP) untuk risiko siber, berdasarkan IS
   1. Wajib atau Best Practice? (kuis sortir requirement)
   2. Simulasi Ransomware (jadi koordinator BCM, kejar RTO/RPO)
   3. Mode Auditor (nilai bukti: sesuai, ketidaksesuaian, atau peluang perbaikan)
-- `simulasi-3d.html` — **Bab 4: Maket Kota Tangguh 3D** (three.js). Tujuh zona (kantor pusat, data center, DR site, brankas backup, SOC, vendor/cloud, menara komunikasi), slider kebijakan bertanda Wajib / Annex A / Best practice, empat skenario (uji kesiapan, ransomware, banjir DC, cloud padam), skor ISO 22301 / ISO 27001 / NIST CSF, dan temuan audit otomatis. Kode: `js/model.js` (model skor), `js/kota3d.js` (scene), `css/kota3d.css`.
+- `simulasi-3d.html` — **Bab 4: Maket BCP Siber 3D** untuk perusahaan aplikasi digital **fiktif** (PT Aplikasi Kita). Sembilan zona aset (kantor pusat, cloud region utama dan cadangan, brankas backup, API gateway, CI/CD & rilis aplikasi, SOC, vendor pembayaran & OTP, layanan pelanggan), panel kiri berisi proses kritis hasil BIA beserta RTO/RPO/MTPD, panel kanan berisi enam skenario (ransomware, region padam, DDoS, rilis gagal, kebocoran data, vendor gagal), sebelas kebijakan bertanda Wajib / Annex A / Best practice, skor ISO 22301 / ISO 27001 / NIST CSF, dan temuan audit otomatis. Kode: `js/app-model.js`, `js/app3d.js`, `css/app3d.css`.
+- `kota-tangguh.html` — versi maket sebelumnya (kota diorama), tetap disimpan. Kode: `js/model.js`, `js/kota3d.js`, `css/kota3d.css`.
 - `vendor/three/` — three.js r170 (MIT), disalin supaya situs tidak bergantung pada CDN.
 - `analisis-requirement.md` — pemetaan requirement wajib (ISO 22301:2019, ISO/IEC 27001:2022) vs best practice (ISO/IEC 27031:2025, NIST SP 800-34 Rev.1, NIST CSF 2.0, NIST SP 800-184, NIST SP 800-61 Rev.3).
 

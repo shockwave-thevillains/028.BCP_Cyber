@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kota Tangguh · Maket Ketahanan Siber 3D</title>
+<link rel="stylesheet" href="css/kota3d.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.min.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html" title="Kembali ke BCP Quest">
+    <span class="logo"><i></i><i></i><i></i></span>
+    <span><b>Kota Tangguh</b><small>Maket Ketahanan Siber · versi kota</small></span>
+  </a>
+  <nav class="tabs" id="tabs">
+    <button data-f="all" class="on">Ikhtisar</button>
+    <button data-f="iso22301"><span class="dot d-w"></span>ISO 22301</button>
+    <button data-f="iso27001"><span class="dot d-s"></span>ISO 27001</button>
+    <button data-f="nist"><span class="dot d-b"></span>NIST</button>
+  </nav>
+  <div class="tools">
+    <div class="index" id="indexBox">INDEKS <b>–</b> <span>–/100</span></div>
+    <button id="btnLight" title="Ganti pencahayaan">☀ Siang</button>
+    <button id="btnReset" title="Kembalikan ke kondisi awal">↺</button>
+    <button id="btnPanel" class="dark">☰ Simulasi</button>
+  </div>
+</header>
+
+<aside class="panel left" id="zonePanel">
+  <h4>INDEKS ZONA</h4>
+  <ul id="zoneList"></ul>
+  <p class="legend"><span class="chip c-ok"></span>siap <span class="chip c-mid"></span>rawan <span class="chip c-bad"></span>lemah</p>
+</aside>
+
+<aside class="panel right" id="simPanel">
+  <h4>MEJA SIMULASI</h4>
+  <h2>Skenario &amp; Kebijakan</h2>
+  <div class="seg" id="scenarioSeg"></div>
+  <p class="scdesc" id="scDesc"></p>
+
+  <div class="levers" id="levers"></div>
+  <div class="row2">
+    <button id="btnPreset">Contoh praktik baik</button>
+    <button id="btnDefault">Kondisi awal</button>
+  </div>
+
+  <h4 class="sep">DAMPAK TERUKUR <span>target BIA: RTO 8 jam · RPO 1 jam · MTPD 24 jam</span></h4>
+  <div class="bars" id="scoreBars"></div>
+  <div class="tiles">
+    <div class="tile" id="tRto"><small>Perkiraan waktu pulih</small><b>–</b><em>target RTO 8 jam</em></div>
+    <div class="tile" id="tRpo"><small>Perkiraan data hilang</small><b>–</b><em>target RPO 1 jam</em></div>
+  </div>
+  <button class="run" id="btnRun">▶ Jalankan skenario</button>
+
+  <h4 class="sep">TEMUAN AUDIT OTOMATIS</h4>
+  <ul class="findings" id="findings"></ul>
+  <p class="note">Angka di maket ini ilustrasi untuk belajar, bukan perhitungan risiko sungguhan. Label: <span class="tg t-w">W</span> klausul wajib ISO 22301, <span class="tg t-s">A</span> Annex A ISO 27001 (lewat SoA), <span class="tg t-b">BP</span> best practice.</p>
+</aside>
+
+<div class="infocard hidden" id="infoCard"></div>
+<div class="clock hidden" id="clock"></div>
+<div class="hint" id="hint">Seret untuk memutar · gulir untuk zoom · klik nomor zona</div>
+<div class="nogl hidden" id="noGl">Browser ini tidak bisa menampilkan 3D (WebGL tidak aktif). Panel simulasi tetap bisa dipakai.</div>
+
+<script type="module" src="js/kota3d.js"></script>
+</body>
+</html>
