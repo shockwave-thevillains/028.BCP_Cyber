@@ -76,3 +76,7 @@
 .checks .fb i{display:block;font:normal 10px var(--mono);color:var(--muted)}
 .mini{font:inherit;font-size:.75rem;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;margin-top:4px}
 .sep span{font:600 10px var(--mono)}
+
+.tl-link{font-size:.85rem;text-decoration:none;color:var(--ink);background:rgba(251,248,240,.95);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.hint{bottom:60px}
+@media (max-width:900px){.tools{flex-wrap:wrap}}

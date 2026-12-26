@@ -3,6 +3,9 @@
 Bahan belajar audit Business Continuity (BCP) untuk risiko siber, berdasarkan ISO dan NIST, untuk pemula.
 
 ## Isi
+- `belajar.html` — **Jalur Belajar dari Nol** (mulai di sini kalau baru belajar). Level 0–5: apa itu BCP cyber, BIA dan angka waktu (dengan kalkulator RPO), strategi backup dan restore, wajib vs best practice dengan peta hubungan standar, contoh satu siklus audit BCP penuh, dan latihan menulis temuan lima unsur dengan umpan balik. Ditambah kartu hafalan metode Leitner, lencana, dan progres yang tersimpan di browser. Kode: `js/belajar.js`, `js/belajar-data.js`, `css/belajar.css`.
+- `js/kamus.js` + `js/glosarium.js` — kamus 36 istilah dengan analogi, tersedia sebagai tombol 📖 di semua halaman dan sebagai popover pada istilah bergaris titik-titik.
+- `js/tur.js` — tur terpandu 6 langkah saat pertama membuka maket 3D (bisa diulang lewat tombol ?).
 - `index.html` — **BCP Quest**, web game statis (HTML/CSS/JS murni, tanpa build). Empat bab:
   0. Kamus Awam (istilah BCP dengan analogi sederhana)
   1. Wajib atau Best Practice? (kuis sortir requirement)
@@ -19,3 +22,9 @@ Bahan belajar audit Business Continuity (BCP) untuk risiko siber, berdasarkan IS
 
 ## Catatan
 Isi requirement ISO diparafrasekan, bukan kutipan teks resmi. Perusahaan dan kota dalam simulasi fiktif. Angka di maket 3D adalah model edukatif, bukan perhitungan risiko sungguhan.
+
+## Dasar desain pembelajaran
+- **Scaffolding dan worked example**: tiap level mulai dari penjelasan dan contoh yang dikerjakan langkah demi langkah, dengan pertanyaan "kenapa langkah ini perlu?" (self-explanation), lalu dukungan dikurangi di latihan menulis temuan. Contoh yang dikerjakan membantu pemula karena mengurangi beban memori kerja dibanding coba-coba (lihat ringkasan MIT Teaching + Learning Lab tentang worked examples).
+- **Latihan mengingat dan jeda berulang**: kuis tiap level dan kartu hafalan Leitner. Dunlosky dkk. (2013) menilai practice testing dan distributed practice sebagai teknik belajar dengan utilitas tertinggi.
+- **Siklus BCM**: mengikuti enam praktik profesional BCI Good Practice Guidelines 7.0.
+- **Format temuan**: kriteria, kondisi, penyebab, akibat, rekomendasi. Definisi temuan, kriteria, dan akar penyebab merujuk glosarium IIA Global Internal Audit Standards (2024).
