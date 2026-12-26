@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { ZONES, PROCESSES, SCENARIOS, LEVERS, DEFAULTS, PRESET_BAIK, BACKUP_STEPS, NOTIF_UUPDP, fmtJam, evaluate, restoreTest, backupScore } from "./app-model.js";
+import { ZONES, PROCESSES, SCENARIOS, LEVERS, DEFAULTS, PRESET_BAIK, BACKUP_STEPS, NOTIF_UUPDP, fmtJam, evaluate, restoreTest, backupScore, restoreFactor } from "./app-model.js";
 import { BACKUP_CHECKS, AUD_LABEL } from "./backup-audit.js";
 
 /* ---------------- state ---------------- */
@@ -85,7 +85,12 @@ function road(a, b, w = 1.8) {
   const r = mesh(new THREE.BoxGeometry(len + w, 0.1, w), mat(C.asphalt), (a[0] + b[0]) / 2, 0.05, (a[1] + b[1]) / 2, scene, false);
   r.rotation.y = -Math.atan2(dz, dx);
 }
-road([0, 23], [0, -4]); road([-28, -4], [20, -4]); road([-18, -4], [-18, -6]); road([-14, -4], [-14, 5]);
+road([0, 23], [0, -4]); road([-38, -4], [33, -4]); road([33, -4], [33, -8]); road([-38, -4], [-38, -1]);
+// jembatan ke pulau DR dan pulau vendor
+for (const [x0, x1] of [[22.5, 26.5], [-32.5, -30.5]]) {
+  box(x1 - x0 + 1, 0.4, 2.6, 0xb08d68, (x0 + x1) / 2, -0.3, -4);
+  for (const zz of [-5.2, -2.8]) box(x1 - x0 + 1, 0.5, 0.15, 0x6d5a45, (x0 + x1) / 2, 0.1, zz);
+} road([-18, -4], [-18, -6]); road([-14, -4], [-14, 5]);
 road([14, -4], [14, -2]); road([2, -4], [2, -6]); road([16, -4], [16, -11]); road([-14, 9], STORE, 1.4);
 // parking with cars
 for (let i = 0; i < 8; i++) {
@@ -536,8 +541,9 @@ function resize() {
   const w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
   // bingkai maket di ruang kosong di antara panel kiri dan kanan
   const desk = (window.innerWidth || w) > 900;
-  const lw = desk && !$("zonePanel").classList.contains("hidden") ? 330 : 0;
-  const rw = desk && !$("simPanel").classList.contains("hidden") ? 360 : 0;
+  const lw = desk && !$("zonePanel").classList.contains("hidden") && !(document.body && document.body.classList && document.body.classList.contains("misi-on")) ? 330 : 0;
+  const misiOn = document.body && document.body.classList && document.body.classList.contains("misi-on");
+  const rw = desk && (misiOn || !$("simPanel").classList.contains("hidden")) ? (misiOn ? 410 : 360) : 0;
   const free = Math.max(320, w - lw - rw), cx = lw + free / 2;
   camera.aspect = w / h;
   camera.zoom = Math.min(1, Math.max(0.45, free / (w * 0.95)));
@@ -641,4 +647,15 @@ function layoutLabels() {
   }
 }
 resize(); update(); requestAnimationFrame(frame);
+/* ---------------- mode misi ---------------- */
+let misi = null;
+import("./misi.js").then((m) => {
+  misi = m.initMisi({ scene, POS, ZN, labels, stage, camera, $, esc, fmtJam, S, restoreFactor, backupScore,
+    setMissionMode(on) {
+      if (document.body && document.body.classList) document.body.classList.toggle("misi-on", on);
+      if (on) { clearFocus(); $("btnRun").disabled = true; } else { $("btnRun").disabled = false; }
+      resize();
+    } });
+  window.__maket.misi = misi;
+}).catch((e) => console.error("Mode misi gagal dimuat", e));
 window.__maket = { S, R: () => R, scene, update }; // untuk uji otomatis

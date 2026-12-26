@@ -6,6 +6,7 @@
 <title>Maket BCP Siber 3D · Perusahaan Aplikasi Digital (fiktif)</title>
 <link rel="stylesheet" href="css/kota3d.css">
 <link rel="stylesheet" href="css/app3d.css">
+<link rel="stylesheet" href="css/misi.css">
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three/three.module.min.js",
@@ -30,6 +31,7 @@
   </nav>
   <div class="tools">
     <div class="index" id="indexBox">INDEKS <b>–</b> <span>–/100</span></div>
+    <button data-misi class="misi-btn" title="Mainkan misi tanggap insiden">▶ Mode Misi</button>
     <button id="btnLight" title="Ganti pencahayaan">☀ Siang</button>
     <button id="btnReset" title="Kembalikan ke kondisi awal">↺</button>
     <button id="btnPanel" class="dark">☰ Simulasi</button>
@@ -82,6 +84,7 @@
     <div class="tile" id="tB"><small></small><b>–</b><em></em></div>
   </div>
   <button class="run" id="btnRun">▶ Jalankan skenario</button>
+  <button class="run alt" data-misi>▶ Mode Misi: pimpin tim saat ransomware</button>
 
   <h4 class="sep">TEMUAN AUDIT OTOMATIS</h4>
   <ul class="findings" id="findings"></ul>
@@ -89,6 +92,8 @@
 </aside>
 
 <div class="infocard hidden" id="infoCard"></div>
+<div class="misihud hidden" id="misiHud"></div>
+<div class="mmodal hidden" id="misiModal"></div>
 <div class="clock hidden" id="clock"></div>
 <div class="hint" id="hint">Seret untuk memutar · gulir untuk zoom · klik nomor zona</div>
 <div class="nogl hidden" id="noGl">Browser ini tidak bisa menampilkan 3D (WebGL tidak aktif). Panel simulasi tetap bisa dipakai.</div>

@@ -172,6 +172,18 @@ Bagian ini ditambahkan 26 Des 2026. Label sama dengan bagian 0. Di maket 3D, che
 | 11 | Salinan immutable/offline untuk ransomware | BEST PRACTICE | Konfigurasi object lock / salinan offline | CISA #StopRansomware Guide; NIST CSF PR.DS-11 |
 | 12 | Integritas backup diverifikasi sebelum restore | BEST PRACTICE | Playbook restore, catatan pemindaian/checksum | NIST CSF RC.RP-03; NIST SP 800-184 |
 | 13 | Latihan BCP mencakup uji teknis restore/failover | WAJIB minimum (latihan ada) + BEST PRACTICE (uji teknis) | Laporan latihan | ISO 22301 8.5; NIST SP 800-34 |
+| 14 | Data di layanan SaaS ikut dibackup, tanggung jawab jelas | WAJIB-SoA | Daftar SaaS, kontrak, bukti backup | ISO 27001 A.8.13, A.5.23 |
+| 15 | Kunci enkripsi backup dan secrets punya salinan terpisah | WAJIB-SoA (aturan manajemen kunci) | Prosedur kunci, lokasi salinan kunci | ISO 27001 A.8.24 |
+| 16 | Sistem backup terpisah dari domain/identitas produksi | BEST PRACTICE | Arsitektur identitas backup | CISA #StopRansomware Guide |
+| 17 | Login konsol backup dengan MFA dan log ditinjau | WAJIB-SoA | Konfigurasi MFA, log login | ISO 27001 A.8.5, A.8.2 |
+| 18 | Alert job gagal sampai ke tim yang bertugas, ada eskalasi | WAJIB-SoA | Konfigurasi alert, jadwal piket | ISO 27001 A.8.16 |
+| 19 | Ada uji restore penuh, bukan hanya sampel | BEST PRACTICE | Laporan uji restore penuh | NIST SP 800-53 CP-9(2) |
+| 20 | Uji restore di lingkungan terisolasi dan dipindai malware | WAJIB-SoA + BEST PRACTICE | Catatan lingkungan uji, hasil pemindaian | ISO 27001 A.8.31; NIST CSF RC.RP-03 |
+| 21 | Runbook restore tertulis, tidak bergantung pada satu orang | WAJIB | Runbook restore | ISO 22301 8.4.4, 8.4.5; ISO 27001 A.5.37 |
+| 22 | Urutan restore mengikuti prioritas dan dependensi BIA | WAJIB | Runbook vs hasil BIA | ISO 22301 8.2.2, 8.4.5 |
+| 23 | Backup kedaluwarsa dimusnahkan sesuai retensi | WAJIB-SoA | Prosedur dan catatan pemusnahan | ISO 27001 A.8.10; prinsip UU PDP |
+| 24 | Uji bare-metal (bangun ulang dari nol) dan failover region | WAJIB-SoA | Laporan uji dengan waktu tercatat | ISO 27001 A.5.30; ISO 22301 8.5 |
+| 25 | Verifikasi checksum otomatis setiap job | BEST PRACTICE | Laporan verifikasi | NIST SP 800-53 CP-9(1) |
 
 Catatan:
 - NIST SP 800-53 CP-9 wajib hanya untuk sistem federal AS. Di sini dipakai sebagai acuan praktik terbaik. Enhancement yang dirujuk: CP-9(1) uji keandalan dan integritas, CP-9(2) uji restore dengan sampling, CP-9(3) penyimpanan terpisah untuk informasi kritis, CP-9(7) otorisasi ganda untuk penghapusan, CP-9(8) perlindungan kriptografi.

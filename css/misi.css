@@ -1,0 +1,56 @@
+/* Mode Misi */
+.run.alt{background:var(--dark)}
+.misi-btn{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important;font-weight:600}
+body.misi-on #zonePanel,body.misi-on #simPanel,body.misi-on #hint{display:none!important}
+.pp{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;color:#fff;font:700 10px ui-monospace,monospace;padding:2px 6px;border-radius:999px;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.25);display:flex;align-items:center;white-space:nowrap;z-index:3}
+.pp.on{outline:2px solid #22291f;transform:translate(-50%,-100%) scale(1.15)}
+.pp.busy::after{content:"•";margin-left:3px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.misihud{position:fixed;z-index:6;top:78px;right:14px;bottom:14px;width:396px;background:rgba(251,248,240,.97);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;box-shadow:0 4px 16px rgba(60,50,20,.1);display:flex;flex-direction:column;gap:10px}
+.mh-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mclock{font:700 1.05rem var(--mono)}
+.mstat{font-size:.74rem;color:var(--muted)}
+.mctl{margin-left:auto;display:flex;gap:4px}
+.mctl button,.mini{font:inherit;font-size:.8rem;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+.pcs{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.pc{display:flex;gap:6px;align-items:center;text-align:left;font:inherit;font-size:.74rem;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 6px;cursor:pointer;min-width:0}
+.pc.on{border-color:var(--dark);box-shadow:0 0 0 1px var(--dark)}
+.pc i{flex:none;font:700 9.5px var(--mono);font-style:normal;color:#fff;border-radius:999px;padding:3px 5px}
+.pc span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc small{display:block;color:var(--muted);font-size:.66rem}
+.mlbl{font:600 10px var(--mono);letter-spacing:.08em;color:var(--muted);margin-bottom:5px;text-transform:uppercase}
+.mtasks ul{list-style:none;margin:0;padding:0}
+.mtasks li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 8px;margin-bottom:5px;font-size:.78rem;opacity:.6}
+.mtasks li.can{opacity:1;cursor:pointer;border-color:var(--green)}
+.mtasks li.can:hover{background:#eef5ef}
+.mtasks li small{display:block;color:var(--muted);font-size:.68rem;margin-top:2px}
+.tst{font:600 9.5px var(--mono);padding:1px 5px;border-radius:4px;background:#eee8da;color:var(--muted);white-space:nowrap}
+.tst.ok{background:#e3efe7;color:var(--ok)}.tst.go{background:#e3efe7;color:var(--green)}.tst.na{background:#f3ede0}
+.mlog{font-size:.72rem;color:#4b5046;border-top:1px solid var(--line);padding-top:6px}
+.mlog b{font-family:var(--mono);color:var(--muted)}
+.mmodal{position:fixed;inset:0;z-index:20;background:rgba(40,40,30,.35);display:flex;align-items:center;justify-content:center;padding:14px}
+.mcard{background:#fffdf7;border-radius:12px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.2);font-size:.88rem}
+.mcard.wide{max-width:640px}
+.mcard h3{font:400 1.3rem var(--serif);margin:0 0 8px}
+.mcard h4{font:600 11px var(--mono);letter-spacing:.1em;color:var(--muted);margin:14px 0 6px}
+.mcard ul,.mcard ol{padding-left:18px;margin:6px 0}
+.mcard li{margin:4px 0}
+.mcard li i{display:block;font:normal 10.5px var(--mono);color:var(--muted)}
+.mrow{display:flex;gap:8px;margin-top:12px;align-items:center}
+.mrow .run{width:auto;flex:1;margin:0}
+.mopts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.mopts .mini{text-align:left;padding:9px 10px}
+.mres{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mres div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.mres small{display:block;font-size:.72rem;color:var(--muted)}
+.mres b{display:block;font:700 1.2rem var(--mono)}
+.mres em{font-style:normal;font-size:.72rem;color:var(--muted)}
+.mres .ok b{color:var(--ok)}.mres .bad b{color:var(--bad)}
+@media (max-width:900px){
+  body.misi-on #stage{height:52vh}
+  body.misi-on #labels{height:52vh}
+  .misihud{position:static;width:auto;margin:8px;max-height:none;overflow:visible}
+  .pcs{grid-template-columns:repeat(2,1fr)}
+  .topbar .misi-btn{order:2}
+  .mcard{font-size:.84rem;padding:14px}
+}
