@@ -48,3 +48,31 @@
 .mk.pill.sel .num{background:#fff}
 .mk.pill.dim{opacity:.28}
 .hint{left:328px}
+
+/* ---- v3: Backup & Restore ---- */
+.ltabs{grid-template-columns:1fr 1fr 1.25fr}
+.ltabs button{font-size:.74rem;padding:6px 4px}
+.bkpstat{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.bkpstat div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 8px}
+.bkpstat small{display:block;font-size:.68rem;color:var(--muted)}
+.bkpstat b{font:600 .9rem var(--mono)}
+.bkpstat .ok b{color:var(--ok)}.bkpstat .bad b{color:var(--bad)}
+.rtres{margin-top:8px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:9px 10px;font-size:.8rem}
+.rtres.bad{border-left-color:var(--bad)}
+.rtres b{display:block;margin-bottom:3px}
+.rtres ul{margin:4px 0 0;padding-left:16px}
+.rtres i{display:block;font:normal 10px var(--mono);color:var(--muted);margin-top:4px}
+.checks{margin:0;padding:0;list-style:none;counter-reset:ck}
+.checks li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin-bottom:7px;font-size:.8rem}
+.checks .top{display:flex;gap:6px;align-items:center;font-weight:600}
+.checks .area{font:600 10px var(--mono);color:var(--muted);margin-left:auto}
+.checks .ev{background:#f7f2e6;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:.78rem}
+.checks .ev::before{content:"Bukti: ";font-weight:600}
+.checks .btns{display:flex;gap:4px}
+.checks .btns button{flex:1;font:inherit;font-size:.72rem;padding:5px 2px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.checks .btns button:hover{border-color:var(--green)}
+.checks .fb{margin-top:6px;font-size:.76rem;border-left:3px solid var(--ok);padding-left:7px}
+.checks .fb.bad{border-color:var(--bad)}
+.checks .fb i{display:block;font:normal 10px var(--mono);color:var(--muted)}
+.mini{font:inherit;font-size:.75rem;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;margin-top:4px}
+.sep span{font:600 10px var(--mono)}

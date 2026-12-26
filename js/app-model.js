@@ -52,6 +52,7 @@ export const SCENARIOS = {
 
 /* Jeda backup dalam jam, slider memilih indeks */
 export const BACKUP_STEPS = [0.083, 0.25, 1, 4, 12, 24];
+export const RESTORE_STEPS = [0, 1, 2, 4, 12];
 export const fmtJam = (h) => (h == null ? "–" : h < 1 ? Math.round(h * 60) + " mnt" : (Math.round(h * 10) / 10) + " jam");
 
 export const LEVERS = [
@@ -61,6 +62,8 @@ export const LEVERS = [
   { key: "komunikasi", label: "Komunikasi krisis", tipe: "wajib", ref: "ISO 22301 8.4.3", min: 0, max: 100, step: 5, unit: "%" },
   { key: "dr", label: "Kesiapan region cadangan", tipe: "soa", ref: "ISO 27001 A.5.30, A.8.14", min: 0, max: 100, step: 5, unit: "%" },
   { key: "backup", label: "Jeda backup database", tipe: "soa", ref: "ISO 27001 A.8.13", min: 0, max: 5, step: 1, steps: BACKUP_STEPS, invert: true },
+  { key: "ujiRestore", label: "Uji restore per tahun", tipe: "soa", ref: "ISO 27001 A.8.13; NIST SP 800-53 CP-9(1)", min: 0, max: 4, step: 1, steps: RESTORE_STEPS, fmt: (v) => v + "x" },
+  { key: "aksesBackup", label: "Pembatasan akses backup", tipe: "soa", ref: "ISO 27001 A.8.2; NIST SP 800-53 CP-9(7)", min: 0, max: 100, step: 5, unit: "%" },
   { key: "darurat", label: "Keamanan saat darurat", tipe: "soa", ref: "ISO 27001 A.5.29", min: 0, max: 100, step: 5, unit: "%" },
   { key: "kapasitas", label: "Kapasitas & proteksi DDoS", tipe: "soa", ref: "ISO 27001 A.8.6, A.8.20", min: 0, max: 100, step: 5, unit: "%" },
   { key: "rollback", label: "Rollback & rilis darurat", tipe: "soa", ref: "ISO 27001 A.8.32", min: 0, max: 100, step: 5, unit: "%" },
@@ -68,8 +71,8 @@ export const LEVERS = [
   { key: "playbook", label: "Playbook pemulihan siber", tipe: "bp", ref: "NIST SP 800-184, SP 800-61r3", min: 0, max: 100, step: 5, unit: "%" },
 ];
 
-export const DEFAULTS = { bia: 40, latihan: 0, vendor: 30, komunikasi: 35, dr: 30, backup: 5, darurat: 30, kapasitas: 35, rollback: 30, immutable: 20, playbook: 20 };
-export const PRESET_BAIK = { bia: 95, latihan: 4, vendor: 90, komunikasi: 90, dr: 100, backup: 1, darurat: 95, kapasitas: 90, rollback: 95, immutable: 100, playbook: 90 };
+export const DEFAULTS = { bia: 40, latihan: 0, vendor: 30, komunikasi: 35, dr: 30, backup: 5, ujiRestore: 0, aksesBackup: 25, darurat: 30, kapasitas: 35, rollback: 30, immutable: 20, playbook: 20 };
+export const PRESET_BAIK = { bia: 95, latihan: 4, vendor: 90, komunikasi: 90, dr: 100, backup: 1, ujiRestore: 3, aksesBackup: 95, darurat: 95, kapasitas: 90, rollback: 95, immutable: 100, playbook: 90 };
 
 const avg = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 const r1 = (x) => Math.max(0.1, Math.round(x * 10) / 10);
@@ -78,7 +81,20 @@ export const NOTIF_UUPDP = 72; // UU PDP Pasal 46: pemberitahuan tertulis paling
 export function backupHours(p) { return BACKUP_STEPS[p.backup]; }
 export function backupScore(p) {
   const f = [100, 95, 75, 50, 30, 15][p.backup];
-  return Math.round(0.6 * f + 0.4 * p.immutable);
+  const u = [0, 45, 70, 100, 100][p.ujiRestore ?? 0];
+  return Math.round(0.35 * f + 0.25 * p.immutable + 0.25 * u + 0.15 * (p.aksesBackup ?? 0));
+}
+/* faktor ketidakpastian restore: backup yang jarang diuji butuh waktu lebih lama dipulihkan */
+export const restoreFactor = (p) => [1.35, 1.15, 1.05, 1, 0.95][p.ujiRestore ?? 0];
+
+/* Uji restore database pelanggan (200 GB, contoh) ke lingkungan uji */
+export function restoreTest(p) {
+  const gb = 200, rto = 4, rpo = 0.25;
+  const thr = 20 + 60 * p.dr / 100 + 40 * p.playbook / 100; // GB per jam
+  const hours = Math.round((gb / thr) * restoreFactor(p) * 10) / 10;
+  const integrityOk = backupScore(p) >= 50;
+  const loss = BACKUP_STEPS[p.backup];
+  return { gb, hours, rto, rpo, loss, integrityOk, rtoOk: hours <= rto, rpoOk: loss <= rpo, ok: integrityOk && hours <= rto && loss <= rpo };
 }
 
 /* Waktu pulih dasar (jam) untuk layanan yang terdampak */
@@ -94,6 +110,7 @@ function baseRecovery(p, sc) {
     case "bocor": h = 10 * (1 - 0.5 * p.darurat / 100); break; // gangguan layanan selama penahanan
     default: h = 0;
   }
+  if (sc === "ransom" || sc === "region") h *= restoreFactor(p);
   return h * lat * pb * bia + (p.komunikasi < 50 ? 0.5 : 0);
 }
 
@@ -103,7 +120,7 @@ export function evaluate(p, scKey) {
   const base = baseRecovery(p, scKey);
   const bkp = backupHours(p);
   let dataLoss = 0;
-  if (scKey === "ransom") dataLoss = bkp + 24 * (1 - p.immutable / 100);
+  if (scKey === "ransom") dataLoss = bkp + 24 * (1 - p.immutable / 100) + (p.immutable < 50 ? 12 * (1 - (p.aksesBackup ?? 0) / 100) : 0);
   else if (scKey === "region") dataLoss = p.dr >= 50 ? Math.min(bkp, 0.083) : bkp;
 
   // Prioritas BIA: kalau BIA mutakhir, proses paling kritis dipulihkan dulu
@@ -159,6 +176,10 @@ export function evaluate(p, scKey) {
   if (p.darurat < 50) f.push({ lv: "nc", t: "Belum ada rencana menjaga keamanan saat gangguan (bila A.5.29 dipilih di SoA).", ref: "ISO 27001 A.5.29" });
   if (p.kapasitas < 50) f.push({ lv: "nc", t: "Kapasitas dan proteksi API belum memadai (bila A.8.6 dipilih di SoA).", ref: "ISO 27001 A.8.6, A.8.20" });
   if (p.rollback < 50) f.push({ lv: "ofi", t: "Rilis belum punya prosedur rollback yang teruji. ISO/IEC 27002 menyarankan prosedur fallback dalam manajemen perubahan.", ref: "ISO 27001 A.8.32" });
+  if ((p.ujiRestore ?? 0) === 0) f.push({ lv: "nc", t: "Backup tidak pernah diuji restore dalam setahun, jadi belum terbukti bisa dipulihkan.", ref: "ISO 27001 A.8.13" });
+  const rt = restoreTest(p);
+  if ((p.ujiRestore ?? 0) > 0 && !rt.rtoOk) f.push({ lv: "nc", t: `Uji restore database butuh ${fmtJam(rt.hours)}, lewat RTO data akun ${fmtJam(rt.rto)}.`, ref: "ISO 22301 8.3, 8.6" });
+  if ((p.aksesBackup ?? 0) < 50) f.push({ lv: "nc", t: "Akses ke sistem backup terlalu luas (hak hapus, tanpa pemisahan akun/MFA).", ref: "ISO 27001 A.8.2" });
   if (p.immutable < 50) f.push({ lv: "ofi", t: "Belum ada backup immutable/offline. Bukan pelanggaran ISO, tapi berisiko saat ransomware.", ref: "NIST CSF PR.DS-11, RC.RP-03" });
   if (p.playbook < 50) f.push({ lv: "ofi", t: "Belum ada playbook pemulihan per skenario siber.", ref: "NIST SP 800-184" });
   if (notif != null && notif > NOTIF_UUPDP) f.push({ lv: "nc", t: `Pemberitahuan kebocoran diperkirakan ${fmtJam(notif)}, lewat batas 3×24 jam.`, ref: "UU PDP Pasal 46" });

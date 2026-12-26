@@ -1,13 +1,14 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { ZONES, PROCESSES, SCENARIOS, LEVERS, DEFAULTS, PRESET_BAIK, BACKUP_STEPS, NOTIF_UUPDP, fmtJam, evaluate } from "./app-model.js";
+import { ZONES, PROCESSES, SCENARIOS, LEVERS, DEFAULTS, PRESET_BAIK, BACKUP_STEPS, NOTIF_UUPDP, fmtJam, evaluate, restoreTest, backupScore } from "./app-model.js";
+import { BACKUP_CHECKS, AUD_LABEL } from "./backup-audit.js";
 
 /* ---------------- state ---------------- */
 const KEY = "maketapp_v1";
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
-const S = { p: { ...DEFAULTS, ...(saved.p || {}) }, sc: SCENARIOS[saved.sc] ? saved.sc : "ransom", filter: "all", focus: null, day: true, run: null };
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ p: S.p, sc: S.sc })); } catch (e) {} };
+const S = { p: { ...DEFAULTS, ...(saved.p || {}) }, sc: SCENARIOS[saved.sc] ? saved.sc : "ransom", filter: "all", focus: null, day: true, run: null, restore: null, ans: saved.ans || {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ p: S.p, sc: S.sc, ans: S.ans })); } catch (e) {} };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const lvl = (v) => (v >= 70 ? "ok" : v >= 40 ? "mid" : "bad");
@@ -315,13 +316,13 @@ for (const pr of PROCESSES) {
   const li = document.createElement("li"); li.dataset.k = pr.key;
   li.onclick = () => focusProc(pr.key); procList.appendChild(li);
 }
-document.querySelectorAll("#ltabs button").forEach((b) => {
-  b.onclick = () => {
-    document.querySelectorAll("#ltabs button").forEach((x) => x.classList.toggle("on", x === b));
-    $("procView").classList.toggle("hidden", b.dataset.l !== "proc");
-    $("zoneView").classList.toggle("hidden", b.dataset.l !== "zone");
-  };
-});
+function showTab(l) {
+  document.querySelectorAll("#ltabs button").forEach((x) => x.classList.toggle("on", x.dataset.l === l));
+  $("procView").classList.toggle("hidden", l !== "proc");
+  $("zoneView").classList.toggle("hidden", l !== "zone");
+  $("bkpView").classList.toggle("hidden", l !== "bkp");
+}
+document.querySelectorAll("#ltabs button").forEach((b) => { b.onclick = () => showTab(b.dataset.l); });
 
 const seg = $("scenarioSeg");
 for (const [k, s] of Object.entries(SCENARIOS)) {
@@ -342,7 +343,7 @@ for (const L of LEVERS) {
   const r = d.querySelector("input"); r.value = S.p[L.key];
   r.oninput = () => { S.p[L.key] = Number(r.value); save(); update(); };
 }
-const leverText = (L) => (L.steps ? fmtJam(L.steps[S.p[L.key]]) : S.p[L.key] + L.unit);
+const leverText = (L) => { const v = L.steps ? L.steps[S.p[L.key]] : S.p[L.key]; return L.fmt ? L.fmt(v) : L.steps ? fmtJam(v) : v + L.unit; };
 const setLevers = (p) => { S.p = { ...p }; for (const L of LEVERS) $("r_" + L.key).value = S.p[L.key]; save(); update(); };
 $("btnPreset").onclick = () => !S.run && setLevers(PRESET_BAIK);
 $("btnDefault").onclick = () => !S.run && setLevers(DEFAULTS);
@@ -383,6 +384,7 @@ function focusZone(key) {
     <p>Kesiapan: <b>${h}/100</b> (${{ ok: "siap", mid: "rawan", bad: "lemah" }[lvl(h)]}) · <span class="tg ${cls}">${t}</span></p>
     ${used.length ? `<p>Dipakai oleh: ${esc(used.join(", "))}</p>` : ""}<p class="refs">${esc(z.ref)}</p>`);
   flyTo(POS[key][0], POS[key][1]); paintFocus();
+  if (key === "vault" && !S.run) showTab("bkp");
 }
 function focusProc(key) {
   S.focus = { type: "proc", key };
@@ -448,15 +450,63 @@ function update() {
     if (!S.run) rings[z.key].material.color.setHex(COL[L]);
   }
   links[0].line.visible = S.p.dr > 0;
+  renderBackup();
   paintFocus();
   if (S.focus && !S.run) (S.focus.type === "zone" ? refreshZoneCard : refreshProcCard)(S.focus.key);
 }
 const refreshZoneCard = (k) => { const g = camGoal; focusZone(k); camGoal = g; };
 const refreshProcCard = (k) => { const g = camGoal; focusProc(k); camGoal = g; };
 
+/* ---------------- backup & restore ---------------- */
+function renderBackup() {
+  const p = S.p, bh = BACKUP_STEPS[p.backup], uji = [0, 1, 2, 4, 12][p.ujiRestore];
+  const cell = (label, val, ok) => `<div class="${ok ? "ok" : "bad"}"><small>${label}</small><b>${val}</b></div>`;
+  $("bkpStat").innerHTML =
+    cell("Jeda backup vs RPO 15 mnt", fmtJam(bh), bh <= 0.25) +
+    cell("Uji restore per tahun", uji + "x", uji >= 4) +
+    cell("Salinan immutable/offline", p.immutable + "%", p.immutable >= 50) +
+    cell("Pembatasan akses backup", p.aksesBackup + "%", p.aksesBackup >= 50) +
+    cell("Skor kesiapan brankas", backupScore(p) + "/100", backupScore(p) >= 70) +
+    cell("Bukti audit dinilai", Object.keys(S.ans).length + "/" + BACKUP_CHECKS.length, Object.keys(S.ans).length === BACKUP_CHECKS.length);
+  const right = BACKUP_CHECKS.filter((c) => S.ans[c.id] === c.a).length, done = Object.keys(S.ans).length;
+  $("ckScore").textContent = done ? `${right}/${done} tepat` : "";
+  const TG = { wajib: ["W", "t-w"], soa: ["A", "t-s"], bp: ["BP", "t-b"] };
+  $("checkList").innerHTML = BACKUP_CHECKS.map((c) => {
+    const a = S.ans[c.id], [t, cls] = TG[c.tipe];
+    const body = a
+      ? `<div class="fb ${a === c.a ? "" : "bad"}"><b>${a === c.a ? "Tepat" : "Belum tepat"}:</b> ${AUD_LABEL[c.a]}. ${esc(c.why)}<i>${esc(c.ref)}</i></div>`
+      : `<div class="btns"><button data-id="${c.id}" data-a="ok">Sesuai</button><button data-id="${c.id}" data-a="nc">Ketidaksesuaian</button><button data-id="${c.id}" data-a="ofi">OFI</button></div>`;
+    return `<li><div class="top"><span class="tg ${cls}">${t}</span>${esc(c.id)} · ${esc(c.q)}</div><div class="ev">${esc(c.ev)}</div>${body}</li>`;
+  }).join("");
+  $("checkList").querySelectorAll("button[data-id]").forEach((b) => {
+    b.onclick = () => { S.ans[b.dataset.id] = b.dataset.a; save(); renderBackup(); };
+  });
+}
+$("btnCkReset").onclick = () => { S.ans = {}; save(); renderBackup(); };
+$("btnRestore").onclick = () => {
+  if (S.restore || S.run) return;
+  S.restore = { t0: performance.now(), dur: 4.5, res: restoreTest(S.p) };
+  $("btnRestore").disabled = true; $("rtResult").classList.add("hidden");
+  $("clock").classList.remove("hidden");
+};
+function endRestore() {
+  const r = S.restore.res; S.restore = null; $("btnRestore").disabled = false;
+  const box = $("rtResult");
+  box.className = "rtres " + (r.ok ? "" : "bad");
+  box.innerHTML = `<b>${r.ok ? "✓ Uji restore lulus" : "✗ Uji restore belum lulus"}</b>
+    <ul><li>Waktu pulih database ${r.gb} GB: ${fmtJam(r.hours)} (RTO ${fmtJam(r.rto)}) ${r.rtoOk ? "✓" : "✗"}</li>
+    <li>Data hilang (jeda backup): ${fmtJam(r.loss)} (RPO ${fmtJam(r.rpo)}) ${r.rpoOk ? "✓" : "✗"}</li>
+    <li>Integritas sampel: ${r.integrityOk ? "checksum cocok ✓" : "1 dari 5 sampel korup ✗"}</li></ul>
+    <i>Bukti uji restore untuk auditor: ISO 27001 A.8.13; NIST SP 800-53 CP-9(1), CP-9(2). Angka ilustrasi.</i>`;
+  $("clock").innerHTML = `${r.ok ? "✓" : "✗"} Uji restore ${fmtJam(r.hours)}<small>${r.ok ? "memenuhi RTO dan RPO data akun" : "belum memenuhi RTO, RPO, atau integritas"}</small>`;
+  setTimeout(() => { if (!S.run && !S.restore) $("clock").classList.add("hidden"); }, 6000);
+}
+const restoreDots = [];
+for (let i = 0; i < 8; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.4, 10, 8), new THREE.MeshBasicMaterial({ color: 0x2f8f86 })); d.visible = false; d.userData.o = i / 8; scene.add(d); restoreDots.push(d); }
+
 /* ---------------- run ---------------- */
 $("btnRun").onclick = () => {
-  if (S.run) return;
+  if (S.run || S.restore) return;
   R = evaluate(S.p, S.sc);
   const maxH = Math.max(R.runHours * 1.15, 6);
   S.run = { t0: performance.now(), dur: Math.min(14, 4 + Math.min(maxH, 60) / 6), hits: R.hit, sc: S.sc, maxH, R };
@@ -546,6 +596,13 @@ function frame() {
   } else drawScreen("ok");
 
   camera.updateMatrixWorld(); layoutLabels();
+  if (S.restore) {
+    const k = Math.min(1, (performance.now() - S.restore.t0) / 1000 / S.restore.dur), res = S.restore.res;
+    $("clock").innerHTML = `⟲ Uji restore T+${(k * res.hours).toFixed(1)} jam<small>Brankas Backup → lingkungan uji Cloud Utama</small>`;
+    restoreDots.forEach((d) => { d.visible = true; d.userData.o = (d.userData.o + dt * 0.5) % 1; d.position.copy(links[1].curve.getPoint(1 - d.userData.o)); });
+    rings.vault.material.color.setHex(0x2f8f86);
+    if (k >= 1) { restoreDots.forEach((d) => (d.visible = false)); endRestore(); update(); }
+  }
   if (renderer) renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }

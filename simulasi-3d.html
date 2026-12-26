@@ -40,11 +40,22 @@
   <div class="ltabs" id="ltabs">
     <button data-l="proc" class="on">Proses (BIA)</button>
     <button data-l="zone">Aset &amp; Zona</button>
+    <button data-l="bkp">Backup &amp; Restore</button>
   </div>
   <div id="procView">
     <p class="lhint">Proses kritis hasil BIA (contoh). Klik proses untuk menyorot aset yang dibutuhkannya.</p>
     <ul class="procs" id="procList"></ul>
     <p class="legend"><span class="chip c-ok"></span>aman / sesuai RTO <span class="chip c-bad"></span>lewat RTO</p>
+  </div>
+  <div id="bkpView" class="hidden">
+    <p class="lhint">Fokus zona 04 Brankas Backup. Atur kebijakan backup di panel kanan, jalankan uji restore, lalu nilai bukti audit di bawah.</p>
+    <div class="bkpstat" id="bkpStat"></div>
+    <button class="run" id="btnRestore">▶ Jalankan uji restore database</button>
+    <div id="rtResult" class="rtres hidden"></div>
+    <h4 class="sep">CHECKLIST AUDIT BUKTI <span id="ckScore"></span></h4>
+    <p class="lhint">Baca bukti, lalu putuskan: sesuai, ketidaksesuaian, atau peluang perbaikan.</p>
+    <ol class="checks" id="checkList"></ol>
+    <button class="mini" id="btnCkReset">Ulangi checklist</button>
   </div>
   <div id="zoneView" class="hidden">
     <ul id="zoneList"></ul>

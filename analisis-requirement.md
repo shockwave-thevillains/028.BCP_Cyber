@@ -153,6 +153,36 @@ Juga membedakan jenis rencana (BCP, COOP, ISCP, DRP, IRP, crisis communications 
 - Isi edisi 2025 ISO/IEC 27031 belum dibaca.
 - Regulasi Indonesia (mis. POJK/SEOJK untuk sektor jasa keuangan, PBI untuk sistem pembayaran, UU PDP) belum dipetakan. Menunggu arahan Master.
 
+## 8. Fokus audit: backup dan restore
+
+Bagian ini ditambahkan 26 Des 2026. Label sama dengan bagian 0. Di maket 3D, checklist ini ada di tab **Backup & Restore** (zona 04 Brankas Backup).
+
+| No | Yang diperiksa | Label | Bukti yang diminta | Rujukan |
+|---|---|---|---|---|
+| 1 | Kebijakan backup disetujui (cakupan, frekuensi, retensi, enkripsi, jadwal uji) | WAJIB-SoA | Dokumen kebijakan, persetujuan | ISO 27001 A.8.13 |
+| 2 | Cakupan backup sesuai aset kritis hasil BIA (data, konfigurasi, perangkat lunak, sistem) | WAJIB-SoA + WAJIB | Inventaris backup vs daftar aset BIA | ISO 27001 A.8.13; ISO 22301 8.3.4 |
+| 3 | Jeda backup/replikasi memenuhi RPO | WAJIB | Log job, jadwal, RPO di BIA | ISO 22301 8.3; ISO 27001 A.8.13 |
+| 4 | Job gagal dipantau dan ditindaklanjuti | WAJIB-SoA | Laporan job, tiket tindak lanjut | ISO 27001 A.8.13, A.8.16 |
+| 5 | Uji restore berkala sesuai kebijakan | WAJIB-SoA | Laporan uji restore, sampel yang dipulihkan | ISO 27001 A.8.13; NIST SP 800-53 CP-9(1), CP-9(2) |
+| 6 | Waktu restore terbukti di bawah RTO, dan kegagalan ditindaklanjuti | WAJIB | Hasil uji vs RTO, rencana perbaikan | ISO 22301 8.3, 8.6, 10.1 |
+| 7 | Retensi sesuai kebijakan dan kebutuhan rekaman | WAJIB-SoA | Konfigurasi retensi di konsol | ISO 27001 A.8.13, A.5.33 |
+| 8 | Backup data sensitif dienkripsi, kunci terpisah | WAJIB-SoA | Konfigurasi enkripsi, pengelolaan kunci | ISO 27001 A.8.24; NIST SP 800-53 CP-9(8) |
+| 9 | Akses istimewa ke sistem backup dibatasi (akun terpisah, MFA, hak hapus terbatas) | WAJIB-SoA | Daftar pengguna dan hak, konfigurasi MFA | ISO 27001 A.8.2, A.5.15; NIST SP 800-53 CP-9(7) |
+| 10 | Salinan di lokasi/akun terpisah | BEST PRACTICE (jadi wajib bila kebijakan sendiri memintanya) | Lokasi penyimpanan salinan | NIST SP 800-53 CP-9(3); CISA #StopRansomware Guide |
+| 11 | Salinan immutable/offline untuk ransomware | BEST PRACTICE | Konfigurasi object lock / salinan offline | CISA #StopRansomware Guide; NIST CSF PR.DS-11 |
+| 12 | Integritas backup diverifikasi sebelum restore | BEST PRACTICE | Playbook restore, catatan pemindaian/checksum | NIST CSF RC.RP-03; NIST SP 800-184 |
+| 13 | Latihan BCP mencakup uji teknis restore/failover | WAJIB minimum (latihan ada) + BEST PRACTICE (uji teknis) | Laporan latihan | ISO 22301 8.5; NIST SP 800-34 |
+
+Catatan:
+- NIST SP 800-53 CP-9 wajib hanya untuk sistem federal AS. Di sini dipakai sebagai acuan praktik terbaik. Enhancement yang dirujuk: CP-9(1) uji keandalan dan integritas, CP-9(2) uji restore dengan sampling, CP-9(3) penyimpanan terpisah untuk informasi kritis, CP-9(7) otorisasi ganda untuk penghapusan, CP-9(8) perlindungan kriptografi.
+- Panduan CISA #StopRansomware (dicek di cisa.gov): simpan backup offline yang terenkripsi, uji ketersediaan dan integritasnya secara rutin, karena banyak ransomware mencari lalu menghapus atau mengenkripsi backup yang bisa dijangkau. CISA juga mencatat penyimpanan immutable perlu dipakai hati-hati karena tidak memenuhi kriteria kepatuhan regulasi tertentu.
+- Pola 3-2-1 / 3-2-1-1-0 adalah praktik industri, bukan teks ISO atau NIST.
+- Rincian panduan ISO/IEC 27002:2022 klausul 8.13 belum saya baca kata per kata (dokumen berbayar), jadi tidak saya kutip.
+
+Sumber tambahan:
+- NIST SP 800-53 Rev. 5: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+- CISA #StopRansomware Guide: https://www.cisa.gov/stopransomware/ransomware-guide
+
 ## Sumber
 
 - ISO 22301:2019, daftar isi (pratinjau ANSI): https://webstore.ansi.org/preview-pages/ISO/preview_ISO%252B22301-2019.pdf
