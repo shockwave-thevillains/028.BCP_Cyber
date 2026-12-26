@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCP Quest: Bertahan dari Serangan Siber</title>
+<style>
+:root{
+  --bg:#0f1424;--panel:#182038;--panel2:#202a48;--ink:#e8ecf7;--muted:#9aa6c4;
+  --wajib:#ef6b5b;--soa:#f2b544;--bp:#4fc3a1;--accent:#7aa2ff;--ok:#4fc3a1;--bad:#ef6b5b;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{padding:16px 20px;background:linear-gradient(135deg,#1d2a55,#0f1424);border-bottom:1px solid #2a3560;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:1.2rem;margin:0}
+header .sub{color:var(--muted);font-size:.85rem}
+.score{background:var(--panel2);padding:6px 12px;border-radius:999px;font-weight:600}
+main{max-width:860px;margin:0 auto;padding:20px}
+.card{background:var(--panel);border:1px solid #2a3560;border-radius:14px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.chapter{cursor:pointer;transition:transform .15s,border-color .15s}
+.chapter:hover{transform:translateY(-2px);border-color:var(--accent)}
+.chapter h3{margin:.2em 0}
+.chapter .badge{font-size:.75rem;color:var(--muted)}
+.done{color:var(--ok);font-weight:600}
+button{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:10px 14px;background:var(--panel2);color:var(--ink);border:1px solid #33406b}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#0b1020;font-weight:700;border:none}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opts button{text-align:left}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;color:#0b1020}
+.t-wajib{background:var(--wajib)}.t-soa{background:var(--soa)}.t-bp{background:var(--bp)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;background:#11182e;border-left:4px solid var(--accent)}
+.feedback.good{border-color:var(--ok)}.feedback.bad{border-color:var(--bad)}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.meter{background:var(--panel2);border-radius:10px;padding:10px}
+.meter .lbl{font-size:.78rem;color:var(--muted)}
+.meter .val{font-size:1.15rem;font-weight:700}
+.bar{height:8px;background:#0b1020;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--ok);transition:width .4s}
+.clock{font-family:ui-monospace,monospace;color:var(--soa)}
+.muted{color:var(--muted)}
+.ref{font-size:.82rem;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{padding:8px;border-bottom:1px solid #2a3560;text-align:left;vertical-align:top}
+.progress{height:6px;background:#0b1020;border-radius:99px;margin:8px 0 14px}
+.progress>div{height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.85rem}
+.hidden{display:none}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>BCP Quest: Bertahan dari Serangan Siber</h1>
+    <div class="sub">Belajar BCP cyber ala ISO dan NIST, untuk pemula</div>
+  </div>
+  <div class="score" id="scoreBox">Skor: 0</div>
+</header>
+<main id="app"></main>
+
+<script>
+/* ======================= DATA ======================= */
+const TAGS={wajib:["WAJIB","t-wajib"],soa:["WAJIB-SoA","t-soa"],bp:["BEST PRACTICE","t-bp"]};
+
+const GLOSSARY=[
+ ["BCP / BCMS","Business Continuity Plan adalah rencana supaya bisnis tetap jalan saat ada gangguan. BCMS (ISO 22301) adalah sistem manajemen yang memastikan rencana itu dibuat, diuji, diaudit, dan diperbaiki terus.","Warung bakso punya rencana kalau kompor rusak: pinjam kompor tetangga, menu dikurangi, pelanggan diberi tahu."],
+ ["BIA (Business Impact Analysis)","Analisis untuk tahu proses mana yang paling penting dan seberapa cepat dampaknya jadi tidak tertahankan kalau berhenti.","Kalau kuah habis, warung rugi besar dalam 1 jam. Kalau serbet habis, masih aman seminggu."],
+ ["MTPD","Maximum Tolerable Period of Disruption: batas waktu terlama suatu kegiatan boleh berhenti sebelum dampaknya tidak bisa diterima.","Warung tutup lebih dari 2 hari, pelanggan pindah ke warung lain."],
+ ["RTO","Recovery Time Objective: target waktu untuk kembali beroperasi (minimal). Harus lebih pendek dari MTPD.","Target: warung sudah bisa jual lagi dalam 4 jam."],
+ ["RPO","Recovery Point Objective: berapa banyak data yang boleh hilang, diukur sebagai waktu sejak backup terakhir.","Buku pesanan difoto tiap jam. Kalau terbakar, paling banyak 1 jam catatan hilang."],
+ ["MBCO","Minimum Business Continuity Objective: tingkat layanan minimum yang masih bisa diterima selama gangguan.","Saat darurat cukup jual bakso biasa, menu spesial ditunda."],
+ ["DRP","Disaster Recovery Plan: rencana teknis memulihkan sistem TI. Bagian dari BCP, bukan penggantinya.","Cara memasang kompor cadangan dan menyalakan gas lagi."],
+ ["IRP","Incident Response Plan: rencana menangani insiden siber (deteksi, isolasi, pemberantasan). Kalau dampaknya besar, IRP memicu BCP.","Ada maling masuk: kunci pintu, panggil satpam, cek apa yang hilang."],
+ ["ICT readiness (IRBC)","Kesiapan TI mendukung kelangsungan bisnis. Wajib dipertimbangkan di ISO 27001 A.5.30, panduannya di ISO/IEC 27031.","Kompor cadangan sudah dicoba, bukan cuma disimpan di gudang."],
+ ["SoA","Statement of Applicability ISO 27001: daftar kontrol Annex A yang dipakai atau dikecualikan, beserta alasannya.","Daftar aturan warung yang dipakai, dan alasan kalau ada yang tidak dipakai."],
+ ["Exercise vs Test","Exercise (latihan) melatih orang dan proses, misalnya tabletop. Test menguji apakah teknologi benar-benar bekerja, misalnya uji restore backup.","Latihan: karyawan simulasi kompor mati. Tes: benar-benar menyalakan kompor cadangan."],
+];
+
+const SORT_CARDS=[
+ {t:"Menetapkan ruang lingkup BCMS dan mendokumentasikannya",a:"wajib",ref:"ISO 22301 klausul 4.3",why:"Klausul 4 sampai 10 ISO 22301 berbunyi 'shall'. Tanpa ruang lingkup, auditor tidak tahu apa yang diaudit."},
+ {t:"Melakukan Business Impact Analysis (BIA) untuk menentukan prioritas dan kerangka waktu pemulihan",a:"wajib",ref:"ISO 22301 klausul 8.2.2",why:"BIA adalah fondasi. Dari sini lahir MTPD dan RTO."},
+ {t:"Menjalankan program latihan BCP secara berkala dan membuat laporan pasca-latihan",a:"wajib",ref:"ISO 22301 klausul 8.5",why:"Rencana yang tidak pernah dilatih belum terbukti bekerja."},
+ {t:"Melakukan audit internal BCMS secara terencana",a:"wajib",ref:"ISO 22301 klausul 9.2",why:"Audit internal wajib, dan auditornya harus objektif dan imparsial."},
+ {t:"Menetapkan sasaran kelangsungan bisnis yang terukur",a:"wajib",ref:"ISO 22301 klausul 6.2",why:"Sasaran BC wajib ditetapkan, dipantau, dan terdokumentasi."},
+ {t:"Mengevaluasi kemampuan kelangsungan bisnis pemasok dan mitra penting",a:"wajib",ref:"ISO 22301 klausul 8.6",why:"Banyak gangguan siber datang dari vendor. Evaluasi ini bagian dari klausul evaluasi kemampuan BC."},
+ {t:"Mempertimbangkan apakah perubahan iklim isu yang relevan bagi organisasi",a:"wajib",ref:"ISO 22301 klausul 4.1 (Amd 1:2024)",why:"Amandemen 2024 menambahkan ini ke klausul konteks. Banyak orang belum tahu."},
+ {t:"Merencanakan cara menjaga keamanan informasi tetap memadai selama gangguan",a:"soa",ref:"ISO 27001:2022 Annex A 5.29",why:"Kontrol Annex A wajib dipertimbangkan. Boleh dikecualikan hanya dengan justifikasi di SoA."},
+ {t:"Kesiapan ICT direncanakan, diterapkan, dipelihara, dan diuji berdasarkan sasaran BC",a:"soa",ref:"ISO 27001:2022 Annex A 5.30",why:"Ini jantung BCP cyber di ISO 27001. Mengecualikannya untuk bisnis digital sulit dijustifikasi."},
+ {t:"Backup informasi, perangkat lunak, dan sistem dipelihara dan diuji secara rutin",a:"soa",ref:"ISO 27001:2022 Annex A 8.13",why:"Backup yang tidak pernah diuji restore belum terbukti berguna."},
+ {t:"Menyediakan redundansi fasilitas pengolahan informasi sesuai kebutuhan ketersediaan",a:"soa",ref:"ISO 27001:2022 Annex A 8.14",why:"Redundansi membantu mencapai RTO."},
+ {t:"Mengikuti 7 langkah contingency planning: kebijakan, BIA, kontrol pencegahan, strategi, rencana, uji, pemeliharaan",a:"bp",ref:"NIST SP 800-34 Rev. 1",why:"Wajib hanya untuk instansi federal AS. Di Indonesia ini pedoman, kecuali regulator atau kontrak merujuknya."},
+ {t:"Memverifikasi integritas backup sebelum dipakai untuk restore",a:"bp",ref:"NIST CSF 2.0 RC.RP-03",why:"CSF itu framework sukarela. Tapi praktik ini sangat penting saat ransomware: backup bisa ikut tercemar."},
+ {t:"Menyatakan akhir pemulihan berdasarkan kriteria dan melengkapi dokumentasi insiden",a:"bp",ref:"NIST CSF 2.0 RC.RP-06",why:"Mencegah insiden 'ditutup' terlalu cepat sebelum benar-benar bersih."},
+ {t:"Menyusun playbook pemulihan untuk skenario siber dan menguji dengan skenario realistis",a:"bp",ref:"NIST SP 800-184",why:"Pedoman pemulihan peristiwa siber. Bagus sebagai cara memenuhi klausul latihan ISO 22301."},
+ {t:"Mengikuti panduan ICT readiness for business continuity (IRBC)",a:"bp",ref:"ISO/IEC 27031:2025",why:"Bernomor ISO, tapi ini pedoman, bukan standar yang bisa disertifikasi."},
+ {t:"Menerapkan pola backup 3-2-1 (3 salinan, 2 media, 1 di luar lokasi)",a:"bp",ref:"Praktik industri",why:"Populer dan bagus, tapi tidak tertulis sebagai syarat di ISO 22301 atau ISO 27001."},
+];
+
+const SIM={
+ intro:"Sabtu, 02:00 WIB. Kamu koordinator BCM di PT Nusantara Retail Digital (perusahaan fiktif). Sistem pesanan online diserang ransomware. Hasil BIA: sistem pesanan punya MTPD 24 jam, RTO 8 jam, RPO 1 jam.",
+ steps:[
+  {time:"02:10",q:"SOC melaporkan file server terenkripsi dan muncul catatan tebusan. Apa langkah pertamamu?",
+   o:[
+    {t:"Langsung matikan semua server dan restore dari backup semalam.",h:3,d:2,c:-10,s:0,fb:"Terlalu cepat. Restore sebelum analisis berisiko memulihkan sistem yang masih terinfeksi, dan bukti forensik bisa hilang.",ref:"NIST CSF 2.0 RS.AN-07, RS.MI-01"},
+    {t:"Nyatakan insiden, aktifkan tim respons sesuai struktur, dan isolasi segmen jaringan yang terdampak.",h:1,d:0,c:10,s:20,fb:"Tepat. Struktur respons yang sudah disiapkan sekarang dipakai, dan isolasi mencegah penyebaran.",ref:"ISO 22301 8.4.2; NIST CSF 2.0 RS.MA-01, RS.MI-01"},
+    {t:"Tunggu Senin supaya bisa rapat lengkap dengan direksi.",h:48,d:6,c:-20,s:-10,fb:"Fatal. 48 jam melewati MTPD 24 jam. Gunanya BCP adalah supaya keputusan darurat tidak menunggu rapat biasa.",ref:"ISO 22301 8.2.2 (MTPD), 8.4.2"}]},
+  {time:"03:00",q:"Kabar mulai bocor. Bagaimana kamu mengatur komunikasi?",
+   o:[
+    {t:"Unggah pengumuman spontan di media sosial: 'kami diretas'.",h:0.5,d:0,c:-15,s:0,fb:"Komunikasi publik harus lewat metode dan pesan yang disetujui. Pernyataan spontan bisa salah dan menimbulkan masalah hukum.",ref:"NIST CSF 2.0 RC.CO-04"},
+    {t:"Jalankan prosedur peringatan dan komunikasi: lapor manajemen, minta tim hukum menilai kewajiban notifikasi (misalnya ke subjek data dan lembaga menurut UU PDP bila data pribadi terdampak).",h:1,d:0,c:15,s:20,fb:"Tepat. Siapa diberi tahu, kapan, dan lewat siapa sudah diatur sebelumnya.",ref:"ISO 22301 8.4.3; NIST CSF 2.0 RS.CO-02"},
+    {t:"Diam saja sampai semuanya pulih.",h:0,d:0,c:-20,s:-5,fb:"Berisiko melanggar kewajiban notifikasi dan merusak kepercayaan.",ref:"ISO 22301 4.2.2, 8.4.3"}]},
+  {time:"04:30",q:"Tim menemukan backup. Apa yang dilakukan sebelum restore?",
+   o:[
+    {t:"Restore backup terbaru secepatnya.",h:2,d:0,c:-5,s:0,reinfect:true,fb:"Backup terbaru ternyata sudah berisi malware. Sistem terinfeksi lagi dan kamu harus mengulang.",ref:"NIST CSF 2.0 RC.RP-03"},
+    {t:"Verifikasi integritas backup: pindai malware, pastikan tidak terenkripsi, pilih titik waktu sebelum infeksi, baru restore.",h:2,d:1,c:10,s:20,fb:"Tepat. Data yang hilang sedikit (1 jam, masih sesuai RPO), dan sistem tidak terinfeksi ulang.",ref:"NIST CSF 2.0 RC.RP-03; ISO 27001 A.8.13"},
+    {t:"Bayar tebusan karena katanya lebih cepat.",h:6,d:0,c:-15,s:-10,fb:"Tidak ada jaminan kunci dekripsi bekerja, dan pembayaran membawa risiko hukum dan reputasi. BCP disusun supaya pilihan ini tidak perlu diambil.",ref:"NIST SP 800-184 (perencanaan pemulihan)"}]},
+  {time:"06:30",q:"Banyak sistem mati. Mana yang dipulihkan duluan?",
+   o:[
+    {t:"Semua sistem sekaligus supaya adil.",h:5,d:0,c:-5,s:0,fb:"Sumber daya terpecah dan sistem paling kritikal jadi terlambat.",ref:"ISO 22301 8.2.2; NIST CSF 2.0 RC.RP-02"},
+    {t:"Ikuti prioritas BIA: sistem pesanan (RTO 8 jam) dulu, intranet belakangan.",h:2,d:0,c:10,s:20,fb:"Tepat. Gunanya BIA adalah prioritas yang sudah disepakati sebelum krisis.",ref:"ISO 22301 8.2.2, 8.4.5; NIST CSF 2.0 RC.RP-02"},
+    {t:"Email dulu, karena CEO minta.",h:3,d:0,c:-5,s:5,fb:"Permintaan pribadi menggeser prioritas yang sudah disepakati. Kalau email memang kritikal, mestinya ada di BIA.",ref:"ISO 22301 8.2.2"}]},
+  {time:"08:00",q:"Vendor minta akses admin sementara tanpa MFA supaya cepat. Jawabanmu?",
+   o:[
+    {t:"Setujui saja, ini darurat.",h:0.5,d:0,c:-15,s:0,fb:"Penyerang suka masa darurat karena kontrol dilonggarkan. Ini pintu masuk kedua.",ref:"ISO 27001 A.5.29"},
+    {t:"Beri akses sementara terkendali: akun khusus, MFA, aktivitas dicatat, dicabut setelah selesai.",h:1,d:0,c:15,s:20,fb:"Tepat. Keamanan tetap terjaga walau sedang darurat.",ref:"ISO 27001 A.5.29"},
+    {t:"Tolak vendor sama sekali.",h:4,d:0,c:0,s:5,fb:"Aman, tapi pemulihan melambat. Seharusnya ada jalur akses darurat yang aman yang disiapkan sebelumnya.",ref:"ISO 27001 A.5.29; ISO 22301 8.3.4"}]},
+  {time:"09:30",q:"Sistem pesanan sudah bisa dipakai lagi. Langkah berikutnya?",
+   o:[
+    {t:"Tutup insiden, semua kembali kerja.",h:0,d:0,c:-10,s:0,fb:"Terlalu cepat. Tanpa verifikasi dan pembelajaran, insiden yang sama bisa terulang.",ref:"NIST CSF 2.0 RC.RP-05, RC.RP-06"},
+    {t:"Verifikasi integritas sistem, nyatakan selesai berdasarkan kriteria, lengkapi dokumentasi, lalu tinjauan pasca-insiden dan tindakan korektif.",h:1,d:0,c:15,s:20,fb:"Tepat. Insiden ditutup dengan bukti, dan pembelajarannya masuk ke perbaikan BCMS.",ref:"NIST CSF 2.0 RC.RP-05, RC.RP-06; ISO 22301 8.6, 10.1; ISO 27001 A.5.27"},
+    {t:"Cari siapa yang salah dan beri sanksi.",h:0,d:0,c:-10,s:0,fb:"Fokus menyalahkan membuat orang menyembunyikan masalah. Yang diminta standar adalah analisis akar masalah dan tindakan korektif.",ref:"ISO 22301 10.1"}]},
+ ]
+};
+
+const AUDIT=[
+ {e:"Dokumen BCP ada dan disetujui direksi tahun 2021. Tidak ada catatan latihan sejak itu.",a:"nc",cl:"ISO 22301 8.5",why:"Program latihan wajib dilakukan berkala dan menghasilkan laporan. Lima tahun tanpa latihan adalah ketidaksesuaian."},
+ {e:"BIA menetapkan RTO sistem pembayaran 4 jam. Solusi DR yang ada hanya mampu pulih dalam 24 jam.",a:"nc",cl:"ISO 22301 8.3",why:"Strategi dan solusi harus mampu memenuhi kebutuhan hasil BIA. Ada celah 20 jam."},
+ {e:"Backup berjalan harian. Uji restore dilakukan tiap kuartal dengan laporan bertanda tangan dan bukti waktu pemulihan.",a:"ok",cl:"ISO 27001 A.8.13",why:"Backup dipelihara, diuji rutin, dan ada buktinya."},
+ {e:"Daftar kontak darurat di BCP memuat tiga orang yang sudah resign setahun lalu.",a:"nc",cl:"ISO 22301 7.5 dan 8.4.3",why:"Informasi terdokumentasi harus terkendali dan terkini. Saat krisis, nomor yang salah membuat peringatan gagal."},
+ {e:"Latihan tabletop tahun ini ada laporannya, tapi skenarionya hanya kebakaran gedung, tidak pernah serangan siber. Padahal register risiko menempatkan ransomware sebagai risiko tertinggi.",a:"nc",cl:"ISO 22301 8.5",why:"Ini wilayah abu-abu yang bagus untuk dilatih. Latihan wajib berbasis skenario yang sesuai. Karena risiko tertinggi tidak pernah dilatih, banyak auditor akan mencatat ketidaksesuaian. Kalau register risiko tidak menempatkan siber sebagai risiko utama, ini cukup jadi peluang perbaikan."},
+ {e:"SoA ISO 27001 mengecualikan A.5.30 dengan alasan 'tidak relevan', padahal semua penjualan perusahaan dilakukan online.",a:"nc",cl:"ISO 27001 6.1.3",why:"Pengecualian kontrol Annex A wajib dijustifikasi. Untuk bisnis yang sepenuhnya digital, alasan ini tidak masuk akal."},
+ {e:"Audit internal BCMS dilakukan oleh manajer BCM yang juga menyusun BCP itu sendiri.",a:"nc",cl:"ISO 22301 9.2",why:"Auditor internal wajib dipilih supaya objektif dan imparsial. Mengaudit pekerjaan sendiri melanggar prinsip itu."},
+ {e:"Prosedur DRP memuat langkah kembali dari sistem sementara (DR site) ke operasi normal, dan sudah diuji tahun ini.",a:"ok",cl:"ISO 22301 8.4.5",why:"Proses pemulihan dan kembali normal terdokumentasi dan teruji."},
+ {e:"Backup sudah diuji rutin. Tapi tidak ada salinan yang terisolasi dari jaringan (offline atau immutable).",a:"ofi",cl:"Best practice (NIST CSF 2.0 PR.DS-11, praktik industri)",why:"ISO 27001 A.8.13 tidak mewajibkan salinan offline secara eksplisit, jadi ini bukan ketidaksesuaian. Tapi risikonya nyata saat ransomware, jadi dicatat sebagai peluang perbaikan."},
+];
+const AUD_LABEL={ok:"Sesuai",nc:"Ketidaksesuaian",ofi:"Peluang perbaikan (OFI)"};
+
+/* ======================= STATE ======================= */
+const KEY="bcpquest_v1";
+let st=JSON.parse(localStorage.getItem(KEY)||'{"score":0,"done":{}}');
+function save(){localStorage.setItem(KEY,JSON.stringify(st));document.getElementById("scoreBox").textContent="Skor: "+st.score;}
+function addScore(n){st.score=Math.max(0,st.score+n);save();}
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function tag(k){const[t,c]=TAGS[k];return `<span class="tag ${c}">${t}</span>`;}
+
+/* ======================= HOME ======================= */
+function home(){
+  const d=st.done;
+  app.innerHTML=`
+  <div class="card">
+    <h2 style="margin-top:0">Selamat datang, calon auditor BCP</h2>
+    <p>Di dunia BCP ada tiga jenis "aturan". Kenali warnanya, karena salah menyebut jenis aturan bisa membuat temuan audit dipatahkan.</p>
+    <div class="legend">${tag("wajib")} <span>Klausul "shall" ISO 22301 / ISO 27001 klausul 4–10</span></div>
+    <div class="legend" style="margin-top:6px">${tag("soa")} <span>Kontrol Annex A ISO 27001: wajib dipertimbangkan, boleh dikecualikan dengan alasan kuat di SoA</span></div>
+    <div class="legend" style="margin-top:6px">${tag("bp")} <span>Pedoman: ISO/IEC 27031, NIST SP 800-34, CSF 2.0, SP 800-184</span></div>
+  </div>
+  <div class="grid">
+    ${chap("kamus","Bab 0: Kamus Awam","Istilah BCP dengan analogi warung bakso.",d.kamus)}
+    ${chap("sort","Bab 1: Wajib atau Best Practice?",SORT_CARDS.length+" kartu. Tebak jenis aturannya.",d.sort)}
+    ${chap("sim","Bab 2: Simulasi Ransomware","Jadi koordinator BCM. Kejar RTO 8 jam.",d.sim)}
+    ${chap("audit","Bab 3: Mode Auditor",AUDIT.length+" bukti audit. Sesuai, ketidaksesuaian, atau OFI?",d.audit)}
+  </div>
+  <div class="row"><button onclick="if(confirm('Hapus semua progres?')){st={score:0,done:{}};save();home();}">Reset progres</button></div>
+  <p class="ref">Konten berdasarkan ISO 22301:2019 (+Amd 1:2024), ISO/IEC 27001:2022, ISO/IEC 27031:2025, NIST SP 800-34 Rev.1, NIST CSF 2.0, NIST SP 800-184, NIST SP 800-61 Rev.3. Isi requirement ISO diparafrasekan, bukan kutipan teks resmi. Perusahaan di simulasi fiktif. Analisis lengkap: <a href="https://github.com/shockwave-thevillains/028.BCP_Cyber/blob/main/analisis-requirement.md" target="_blank" rel="noopener">analisis-requirement.md</a>.</p>`;
+}
+function chap(id,title,desc,done){
+  return `<div class="card chapter" onclick="go('${id}')"><div class="badge">${done?'<span class="done">✓ Selesai</span>':'Belum dimainkan'}</div><h3>${title}</h3><div class="muted">${desc}</div></div>`;
+}
+function go(id){({kamus,sort:sortGame,sim:simGame,audit:auditGame})[id]();window.scrollTo(0,0);}
+function backBtn(){return `<button onclick="home()">← Kembali ke peta</button>`;}
+
+/* ======================= BAB 0 ======================= */
+function kamus(){
+  st.done.kamus=true;save();
+  app.innerHTML=`<div class="row" style="margin:0 0 12px">${backBtn()}</div>
+  <div class="card"><h2 style="margin-top:0">Kamus Awam</h2>
+  <table><tr><th>Istilah</th><th>Artinya</th><th>Analogi warung bakso</th></tr>
+  ${GLOSSARY.map(g=>`<tr><td><b>${g[0]}</b></td><td>${g[1]}</td><td class="muted">${g[2]}</td></tr>`).join("")}
+  </table>
+  <p class="ref">Urutan yang wajar: MTPD ≥ RTO. Kalau target pulih (RTO) lebih lama dari batas toleransi (MTPD), rencananya pasti gagal.</p></div>`;
+}
+
+/* ======================= BAB 1 ======================= */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let sortDeck,sortIdx,sortRight;
+function sortGame(){sortDeck=shuffle(SORT_CARDS);sortIdx=0;sortRight=0;sortCard();}
+function sortCard(){
+  if(sortIdx>=sortDeck.length){
+    st.done.sort=true;save();
+    app.innerHTML=`<div class="card"><h2>Bab 1 selesai</h2><p>Benar ${sortRight} dari ${sortDeck.length}.</p>
+    <p class="muted">Kunci pemahaman: nomor ISO tidak otomatis berarti wajib. ISO/IEC 27031 itu pedoman. Yang wajib adalah klausul "shall" di standar yang bisa disertifikasi.</p>
+    <div class="row">${backBtn()}<button class="primary" onclick="sortGame()">Main lagi</button></div></div>`;return;}
+  const c=sortDeck[sortIdx];
+  app.innerHTML=`<div class="row" style="margin:0 0 12px">${backBtn()}</div>
+  <div class="card"><div class="muted">Kartu ${sortIdx+1} dari ${sortDeck.length}</div>
+  <div class="progress"><div style="width:${sortIdx/sortDeck.length*100}%"></div></div>
+  <h3>"${esc(c.t)}"</h3><p class="muted">Ini termasuk jenis aturan apa?</p>
+  <div class="opts" id="opts">
+    <button onclick="sortAns('wajib')">${tag("wajib")} Klausul wajib ISO 22301 / 27001</button>
+    <button onclick="sortAns('soa')">${tag("soa")} Kontrol Annex A ISO 27001</button>
+    <button onclick="sortAns('bp')">${tag("bp")} Pedoman / praktik terbaik</button>
+  </div><div id="fb"></div></div>`;
+}
+function sortAns(k){
+  const c=sortDeck[sortIdx],ok=k===c.a;
+  if(ok){sortRight++;addScore(10);}
+  document.getElementById("opts").innerHTML="";
+  document.getElementById("fb").innerHTML=`<div class="feedback ${ok?'good':'bad'}">
+  <b>${ok?'Benar!':'Belum tepat.'}</b> Jawabannya ${tag(c.a)}<br>${esc(c.why)}<div class="ref">Sumber: ${esc(c.ref)}</div></div>
+  <div class="row"><button class="primary" onclick="sortIdx++;sortCard()">Lanjut →</button></div>`;
+}
+
+/* ======================= BAB 2 ======================= */
+let sim;
+function simGame(){
+  sim={i:0,hours:0,dataLoss:0,comp:50,sc:0,reinfected:false};
+  app.innerHTML=`<div class="row" style="margin:0 0 12px">${backBtn()}</div>
+  <div class="card"><h2 style="margin-top:0">Simulasi Ransomware</h2><p>${esc(SIM.intro)}</p>
+  <p class="muted">Pilihanmu memakan waktu (jam), bisa menghilangkan data, dan memengaruhi skor kepatuhan. Usahakan pulih dalam RTO 8 jam dan kehilangan data tidak lebih dari RPO 1 jam.</p>
+  <div class="row"><button class="primary" onclick="simStep()">Mulai krisis</button></div></div>`;
+}
+function meters(){
+  const rtoPct=Math.min(100,sim.hours/8*100),rtoColor=sim.hours<=8?'var(--ok)':(sim.hours<=24?'var(--soa)':'var(--bad)');
+  return `<div class="meters">
+   <div class="meter"><div class="lbl">Waktu berjalan vs RTO 8 jam</div><div class="val clock">${sim.hours.toFixed(1)} jam</div><div class="bar"><div style="width:${rtoPct}%;background:${rtoColor}"></div></div></div>
+   <div class="meter"><div class="lbl">Data hilang vs RPO 1 jam</div><div class="val">${sim.dataLoss} jam</div><div class="bar"><div style="width:${Math.min(100,sim.dataLoss/6*100)}%;background:${sim.dataLoss<=1?'var(--ok)':'var(--bad)'}"></div></div></div>
+   <div class="meter"><div class="lbl">Kepatuhan dan reputasi</div><div class="val">${sim.comp}/100</div><div class="bar"><div style="width:${sim.comp}%"></div></div></div>
+  </div>`;
+}
+function simStep(){
+  if(sim.i>=SIM.steps.length)return simEnd();
+  const s=SIM.steps[sim.i];
+  app.innerHTML=`<div class="row" style="margin:0 0 12px">${backBtn()}</div>${meters()}
+  <div class="card"><div class="clock">⏱ ${s.time} WIB · Keputusan ${sim.i+1} dari ${SIM.steps.length}</div>
+  <h3>${esc(s.q)}</h3><div class="opts" id="opts">
+  ${shuffle(s.o.map((o,j)=>({o,j}))).map(x=>`<button onclick="simAns(${x.j})">${esc(x.o.t)}</button>`).join("")}
+  </div><div id="fb"></div></div>`;
+}
+function simAns(j){
+  const o=SIM.steps[sim.i].o[j];
+  sim.hours+=o.h;sim.dataLoss+=o.d;sim.comp=Math.max(0,Math.min(100,sim.comp+o.c));sim.sc+=o.s;
+  let extra="";
+  if(o.reinfect){sim.reinfected=true;sim.hours+=3;sim.dataLoss+=1;extra="<br><b>Akibat:</b> +3 jam untuk membersihkan ulang dan +1 jam data hilang.";}
+  addScore(Math.max(0,o.s));
+  document.getElementById("opts").innerHTML="";
+  document.getElementById("fb").innerHTML=`<div class="feedback ${o.s>=20?'good':'bad'}">${esc(o.fb)}${extra}<div class="ref">Rujukan: ${esc(o.ref)}</div></div>
+  <div class="row"><button class="primary" onclick="sim.i++;simStep()">Lanjut →</button></div>`;
+  document.querySelector(".meters").outerHTML=meters();
+}
+function simEnd(){
+  st.done.sim=true;save();
+  const rtoOk=sim.hours<=8,mtpdOk=sim.hours<=24,rpoOk=sim.dataLoss<=1;
+  let verdict=rtoOk&&rpoOk?"Pemulihan berhasil sesuai target BIA.":(mtpdOk?"Bisnis selamat, tapi target RTO/RPO terlewat. Di dunia nyata, ini bahan tindakan korektif.":"Gangguan melewati MTPD. Dampaknya sudah tidak tertahankan bagi bisnis.");
+  app.innerHTML=`${meters()}<div class="card"><h2 style="margin-top:0">Laporan pasca-insiden</h2>
+  <table>
+   <tr><td>Waktu pulih</td><td>${sim.hours.toFixed(1)} jam</td><td>${rtoOk?'✓ dalam RTO 8 jam':(mtpdOk?'△ lewat RTO, masih dalam MTPD 24 jam':'✗ lewat MTPD 24 jam')}</td></tr>
+   <tr><td>Data hilang</td><td>${sim.dataLoss} jam</td><td>${rpoOk?'✓ dalam RPO 1 jam':'✗ lewat RPO 1 jam'}</td></tr>
+   <tr><td>Kepatuhan dan reputasi</td><td>${sim.comp}/100</td><td>${sim.comp>=80?'Baik':sim.comp>=50?'Cukup':'Buruk'}</td></tr>
+  </table>
+  <p><b>${verdict}</b></p>
+  <p class="muted">Perhatikan: di dunia nyata, laporan seperti ini adalah bukti yang dicari auditor untuk ISO 22301 klausul 8.6 (evaluasi) dan 10.1 (tindakan korektif).</p>
+  <div class="row">${backBtn()}<button class="primary" onclick="simGame()">Main lagi</button></div></div>`;
+}
+
+/* ======================= BAB 3 ======================= */
+let aud,audIdx,audRight;
+function auditGame(){aud=shuffle(AUDIT);audIdx=0;audRight=0;audCard();}
+function audCard(){
+  if(audIdx>=aud.length){
+    st.done.audit=true;save();
+    app.innerHTML=`<div class="card"><h2>Bab 3 selesai</h2><p>Benar ${audRight} dari ${aud.length}.</p>
+    <p class="muted">Kebiasaan auditor yang baik: setiap temuan menyebut klausul, bukti, dan alasan. Ketidaksesuaian hanya bisa diangkat terhadap requirement yang wajib. Untuk best practice, pakai peluang perbaikan.</p>
+    <div class="row">${backBtn()}<button class="primary" onclick="auditGame()">Main lagi</button></div></div>`;return;}
+  const c=aud[audIdx];
+  app.innerHTML=`<div class="row" style="margin:0 0 12px">${backBtn()}</div>
+  <div class="card"><div class="muted">Bukti ${audIdx+1} dari ${aud.length}</div>
+  <div class="progress"><div style="width:${audIdx/aud.length*100}%"></div></div>
+  <p class="muted" style="margin-bottom:4px">📁 Bukti yang kamu temukan saat audit:</p>
+  <h3 style="margin-top:0">${esc(c.e)}</h3><p class="muted">Apa kesimpulanmu?</p>
+  <div class="opts" id="opts">
+   <button onclick="audAns('ok')">✓ Sesuai</button>
+   <button onclick="audAns('nc')">✗ Ketidaksesuaian (melanggar requirement wajib)</button>
+   <button onclick="audAns('ofi')">💡 Peluang perbaikan (OFI)</button>
+  </div><div id="fb"></div></div>`;
+}
+function audAns(k){
+  const c=aud[audIdx],ok=k===c.a;
+  if(ok){audRight++;addScore(15);}
+  document.getElementById("opts").innerHTML="";
+  document.getElementById("fb").innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Tepat!':'Belum tepat.'}</b> Kesimpulan yang diharapkan: <b>${AUD_LABEL[c.a]}</b><br>${esc(c.why)}<div class="ref">Rujukan: ${esc(c.cl)}</div></div>
+  <div class="row"><button class="primary" onclick="audIdx++;audCard()">Lanjut →</button></div>`;
+}
+
+save();home();
+</script>
+</body>
+</html>
