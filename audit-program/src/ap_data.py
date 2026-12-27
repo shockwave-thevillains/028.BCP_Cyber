@@ -739,6 +739,7 @@ PETUNJUK = [
 ("Label rujukan", "Teks ISO di file ini adalah parafrase; cocokkan dengan teks resmi sebelum mengutip di laporan. Lihat sheet 'Sumber dan Batasan'."),
 ("Regulasi Indonesia", "Mulai dari langkah M01: tentukan sektor aplikasi (PSE umum, e-commerce, pembayaran BI, pinjaman daring OJK) di sheet 'Regulasi Indonesia'. Baris register dan langkah M yang tidak berlaku diberi status 'Tidak berlaku'. Sheet 'Matriks Notifikasi' merangkum batas waktu lapor insiden."),
 ("Kit tabletop", "Folder tabletop/ berisi kit latihan tabletop (tiga skenario, 25 inject, lembar evaluator, AAR/IP). Bukti latihannya dipakai untuk langkah J01-J05 dan M05."),
+("Template auditee", "Folder template-auditee/ berisi lembar BIA (MTPD otomatis), kalkulator RTO/RPO, laporan uji restore, dan kerangka DRP. Kirim bersama Daftar PBC supaya auditee tahu bentuk bukti yang diminta (P14, P19, P23, P27, P29)."),
 ("Kaitan dengan situs 028", "Langkah F01-F19 sejalan dengan checklist bukti B1-B25 di tab Backup & Restore maket 3D dan bagian 8 analisis-requirement.md."),
 ]
 
