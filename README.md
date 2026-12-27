@@ -3,7 +3,7 @@
 Bahan belajar audit Business Continuity (BCP) untuk risiko siber, berdasarkan ISO dan NIST, untuk pemula.
 
 ## Isi
-- `audit-program/` — **Audit Program BCP Cyber** (Excel + PDF): 80 langkah uji dalam 12 area berbasis ISO 22301, ISO/IEC 27001, ISO/IEC 27031 dan NIST, dengan daftar PBC, pemetaan ISO-NIST, template temuan lima unsur, glosarium dan ringkasan otomatis. Fokus khusus backup dan restore (19 langkah).
+- `audit-program/` — **Audit Program BCP Cyber** (Excel + PDF): 90 langkah uji dalam 13 area berbasis ISO 22301, ISO/IEC 27001, ISO/IEC 27031, NIST dan regulasi Indonesia (UU PDP, PP 71/2019, PP 80/2019, BI, OJK, BSSN), dengan daftar PBC, pemetaan ISO-NIST, pemetaan regulasi per sektor dan matriks notifikasi (`audit-program/regulasi-indonesia.md`), template temuan lima unsur, glosarium dan ringkasan otomatis. Fokus khusus backup dan restore (19 langkah).
 - `belajar.html` — **Jalur Belajar dari Nol** (mulai di sini kalau baru belajar). Level 0–5: apa itu BCP cyber, BIA dan angka waktu (dengan kalkulator RPO), strategi backup dan restore, wajib vs best practice dengan peta hubungan standar, contoh satu siklus audit BCP penuh, dan latihan menulis temuan lima unsur dengan umpan balik. Ditambah kartu hafalan metode Leitner, lencana, dan progres yang tersimpan di browser. Kode: `js/belajar.js`, `js/belajar-data.js`, `css/belajar.css`.
 - `js/kamus.js` + `js/glosarium.js` — kamus 36 istilah dengan analogi, tersedia sebagai tombol 📖 di semua halaman dan sebagai popover pada istilah bergaris titik-titik.
 - `js/tur.js` — tur terpandu 6 langkah saat pertama membuka maket 3D (bisa diulang lewat tombol ?).

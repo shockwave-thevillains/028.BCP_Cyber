@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Isi audit program BCP cyber (template generik, tanpa data klien)."""
 
-VERSI = "v1.0 (26 Desember 2026)"
-JUDUL = "Audit Program BCP Cyber berbasis ISO dan NIST"
+VERSI = "v1.1 (27 Desember 2026)"
+JUDUL = "Audit Program BCP Cyber berbasis ISO, NIST dan regulasi Indonesia"
 
 AREAS = {
     "A": "A. Tata kelola, konteks dan ruang lingkup",
@@ -17,6 +17,7 @@ AREAS = {
     "J": "J. Latihan dan pengujian",
     "K": "K. Pemasok, outsourcing dan cloud",
     "L": "L. Evaluasi, audit internal, tinjauan dan perbaikan",
+    "M": "M. Kepatuhan regulasi Indonesia",
 }
 
 LABELS = ["Wajib", "Wajib-SoA", "Best practice"]
@@ -427,7 +428,7 @@ STEPS = [
 ("H03", "Notifikasi kegagalan pelindungan data pribadi",
  "Memastikan prosedur notifikasi kepada subjek data dan lembaga tersedia bila insiden menyangkut data pribadi.",
  "Batas waktu notifikasi terlewati sehingga timbul sanksi administratif.",
- "UU PDP No. 27/2022 Pasal 46 (notifikasi tertulis paling lambat 3x24 jam; cocokkan teks resmi); ISO/IEC 27001:2022 A.5.31, A.5.34",
+ "UU PDP No. 27/2022 Pasal 46 ayat (1)-(3) (notifikasi tertulis paling lambat 3x24 jam kepada subjek data dan lembaga); lihat juga M05; ISO/IEC 27001:2022 A.5.31, A.5.34",
  "Wajib",
  "1) Inspeksi prosedur notifikasi: pemicu, isi minimum, penanggung jawab, batas waktu. 2) Untuk insiden yang menyangkut data pribadi, cek waktu notifikasi dibanding batas. Label Wajib di sini berasal dari kewajiban hukum, bukan dari ISO.",
  "Inspeksi; Reperformance", "P28; P26", "Seluruh insiden data pribadi periode audit."),
@@ -652,6 +653,7 @@ MAPPING = [
 ("Latihan dan pengujian", "8.5", "A.5.30 (diuji)", "IRBC", "Langkah 6: uji, pelatihan, latihan", "ID.IM-02", "CP-3(1), CP-4, CP-4(1)(2)(4)", "800-184: uji realistis", "J01-J05"),
 ("Pemasok dan cloud", "8.1, 8.2.2, 8.6", "A.5.19-A.5.23", "-", "-", "GV.SC-08, RS.MA-01", "CP-2(7), CP-8(4)", "-", "K01-K04"),
 ("Evaluasi, audit, perbaikan", "8.6, 9.1-9.3, 10.1-10.2", "9.1-9.3, 10.1-10.2", "-", "Langkah 7: pemeliharaan", "ID.IM-04", "-", "800-184: perbaikan dari peristiwa", "L01-L06"),
+("Kepatuhan regulasi Indonesia (lihat sheet Regulasi Indonesia)", "4.2.2", "4.2, A.5.31, A.5.34", "-", "-", "GV.OC-03", "-", "-", "M01-M10"),
 ]
 
 GLOSARIUM = [
@@ -718,8 +720,7 @@ BATASAN = [
 "Nomor subklausul ISO 22301 8.3.1-8.3.4 dan 8.2.1 dipakai sesuai struktur umum standar; belum dicocokkan per subklausul dengan teks resmi.",
 "Isi klausul ISO/IEC 27031:2025 belum dibaca; dirujuk sebagai pedoman IRBC secara umum.",
 "NIST hanya wajib bagi instansi federal Amerika Serikat. Di Indonesia berlaku sebagai best practice kecuali diminta regulator atau kontrak.",
-"Pasal UU PDP yang dirujuk belum dicocokkan dengan teks resmi di sesi ini.",
-"Regulasi sektoral Indonesia (mis. OJK, BI) belum dipetakan. Tambahkan bila klien berada di sektor yang diatur.",
+"Regulasi Indonesia (UU PDP, PP 71/2019, PP 80/2019, BI, OJK, BSSN) dipetakan di area M dan sheet Regulasi Indonesia; batasannya tercantum di bawah.",
 "Ukuran sampel adalah panduan praktik umum audit TI, bukan dari ISO atau NIST. Ikuti metodologi sampling firma atau unit audit Anda; ISO 19011 juga memberi pedoman sampling audit.",
 "Template ini generik dan tidak memuat data klien mana pun.",
 ]
@@ -736,6 +737,7 @@ PETUNJUK = [
 ("Jenis uji", "Inquiry (bertanya) < Inspeksi (periksa dokumen) < Observasi (amati langsung) < Reperformance (ulang sendiri). Jangan menyimpulkan hanya dari inquiry."),
 ("Prinsip bukti", "Minta ekspor langsung dari sistem, bukan tangkapan layar pilihan auditee. Auditor memilih sampel sendiri. Catat tanggal dan sumber setiap bukti."),
 ("Label rujukan", "Teks ISO di file ini adalah parafrase; cocokkan dengan teks resmi sebelum mengutip di laporan. Lihat sheet 'Sumber dan Batasan'."),
+("Regulasi Indonesia", "Mulai dari langkah M01: tentukan sektor aplikasi (PSE umum, e-commerce, pembayaran BI, pinjaman daring OJK) di sheet 'Regulasi Indonesia'. Baris register dan langkah M yang tidak berlaku diberi status 'Tidak berlaku'. Sheet 'Matriks Notifikasi' merangkum batas waktu lapor insiden."),
 ("Kaitan dengan situs 028", "Langkah F01-F19 sejalan dengan checklist bukti B1-B25 di tab Backup & Restore maket 3D dan bagian 8 analisis-requirement.md."),
 ]
 
@@ -776,3 +778,10 @@ CONTOH_TEMUAN = {
 "PIC dan target": "(diisi auditee)",
 "Ref KK": "KK-F06-01",
 }
+
+# ---- Tambahan v1.1: regulasi Indonesia (area M)
+from ap_regulasi import SEKTOR, REGULASI, NOTIFIKASI, STEPS_M, PBC_M, SUMBER_REG, BATASAN_REG
+STEPS += STEPS_M
+PBC += PBC_M
+SUMBER += SUMBER_REG
+BATASAN += BATASAN_REG

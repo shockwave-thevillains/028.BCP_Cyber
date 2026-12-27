@@ -49,8 +49,10 @@ def note_source(krit):
         n.append("Teks CSF 2.0 dicek.")
     if "800-53" in krit:
         n.append("Judul CP dicek (katalog FedRAMP).")
-    if "UU PDP" in krit:
-        n.append("Pasal UU PDP belum dicocokkan.")
+    if "UU PDP" in krit or "UU 27/2022" in krit:
+        n.append("Pasal UU PDP dibaca dari salinan JDIH.")
+    if any(k in krit for k in ("PBI", "PADG", "POJK", "SEOJK", "PP 71", "PP 80", "PP 33", "BSSN")):
+        n.append("Regulasi ID: lihat status cek di sheet Regulasi Indonesia.")
     if "CISA" in krit or "industri" in krit:
         n.append("Praktik industri / CISA.")
     return " ".join(n)
@@ -174,6 +176,53 @@ for i, row in enumerate(MAPPING, 2):
     ws.cell(i, 1).font = bold
 widths(ws, [26, 18, 20, 14, 22, 24, 24, 26, 12])
 ws.freeze_panes = "B2"
+
+# ---------- Regulasi Indonesia
+ws = wb.create_sheet("Regulasi Indonesia")
+title(ws, "Pemetaan regulasi Indonesia", "Langkah 1: tentukan sektor aplikasi di tabel atas (langkah M01). Langkah 2: isi kolom 'Berlaku untuk klien?' di register.")
+header(ws, 4, ["Jenis aplikasi", "Cirinya", "Regulator dan regulasi utama", "Baris register"])
+r = 5
+for row in SEKTOR:
+    for c, v in enumerate(row, 1):
+        cell = ws.cell(r, c, v); cell.font = body; cell.alignment = wrap; cell.border = border
+    ws.cell(r, 1).font = bold
+    r += 1
+r += 1
+reg_hdr = r
+cols = ["ID", "Berlaku bila", "Regulasi", "Pasal", "Kewajiban pokok", "Kaitan BCP / siber", "Langkah AP", "Status cek sumber",
+        "Berlaku untuk klien?", "Catatan auditor"]
+header(ws, r, cols, [hdr_fill] * 8 + [in_hdr_fill] * 2)
+ws.row_dimensions[r].height = 30
+for row in REGULASI:
+    r += 1
+    for c, v in enumerate(list(row) + [None, None], 1):
+        cell = ws.cell(r, c, v); cell.font = body; cell.alignment = wrap; cell.border = border
+        if c >= 9:
+            cell.fill = in_fill
+    ws.cell(r, 1).font = bold
+dvr = DataValidation(type="list", formula1='"Ya,Tidak,Perlu konfirmasi"', allow_blank=True)
+ws.add_data_validation(dvr); dvr.add(f"I{reg_hdr + 1}:I{r}")
+widths(ws, [24, 22, 26, 24, 60, 40, 14, 30, 14, 26])
+ws.freeze_panes = f"C{reg_hdr + 1}"
+
+# ---------- Matriks Notifikasi
+ws = wb.create_sheet("Matriks Notifikasi")
+title(ws, "Matriks notifikasi insiden dan kegagalan pelindungan data", "Dipakai di langkah M05. Kolom kuning: isi waktu deteksi dan waktu kirim dari sampel insiden/latihan.")
+cols = ["Pemicu", "Penerima", "Batas waktu", "Dasar", "Berlaku untuk", "Waktu diketahui", "Waktu dikirim", "Selisih (jam)", "Tepat waktu?"]
+header(ws, 4, cols, [hdr_fill] * 5 + [in_hdr_fill] * 4)
+for i, row in enumerate(NOTIFIKASI, 5):
+    for c, v in enumerate(row, 1):
+        cell = ws.cell(i, c, v); cell.font = body; cell.alignment = wrap; cell.border = border
+    for c in (6, 7):
+        ws.cell(i, c).number_format = "dd-mm-yyyy hh:mm"
+    ws.cell(i, 8, f'=IF(OR(F{i}="",G{i}=""),"",ROUND((G{i}-F{i})*24,1))').number_format = "0.0"
+    for c in range(6, 10):
+        ws.cell(i, c).fill = in_fill; ws.cell(i, c).border = border; ws.cell(i, c).font = body
+dvn = DataValidation(type="list", formula1='"Ya,Tidak,Tidak berlaku"', allow_blank=True)
+ws.add_data_validation(dvn); dvn.add(f"I5:I{4 + len(NOTIFIKASI)}")
+rn = 6 + len(NOTIFIKASI)
+ws.cell(rn, 1, "Catatan: batas 5 hari kerja (OJK) dan 3x24 jam (UU PDP) dinilai auditor sendiri; kolom selisih hanya menghitung jam kalender.").font = Font(name=F, italic=True, size=9)
+widths(ws, [30, 30, 24, 32, 26, 16, 16, 12, 13])
 
 # ---------- Template Temuan
 ws = wb.create_sheet("Template Temuan")

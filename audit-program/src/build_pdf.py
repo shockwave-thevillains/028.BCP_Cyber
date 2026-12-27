@@ -48,7 +48,7 @@ def footer(canv, doc):
     canv.saveState()
     canv.setFont("DV", 7)
     canv.setFillColor(colors.HexColor("#595959"))
-    canv.drawString(12 * mm, 7 * mm, f"{JUDUL} - {VERSI} - template generik, teks ISO diparafrasekan")
+    canv.drawString(12 * mm, 7 * mm, f"{JUDUL} - {VERSI} - template generik, teks ISO dan pasal regulasi diparafrasekan")
     canv.drawRightString(landscape(A4)[0] - 12 * mm, 7 * mm, f"Halaman {doc.page}")
     canv.restoreState()
 
@@ -63,8 +63,8 @@ story = []
 
 # Cover + petunjuk
 story += [P(JUDUL, s_h1),
-          P(f"Versi {VERSI}. Template generik untuk audit kelangsungan usaha dengan fokus risiko siber. Tidak memuat data klien.", s_p),
-          P(f"Isi: {len(STEPS)} langkah uji dalam {len(AREAS)} area, {len(PBC)} dokumen PBC, pemetaan silang ISO-NIST, template temuan lima unsur, glosarium. "
+          P(f"Versi {VERSI}. Template generik untuk audit kelangsungan usaha dengan fokus risiko siber, termasuk pemetaan regulasi Indonesia. Tidak memuat data klien.", s_p),
+          P(f"Isi: {len(STEPS)} langkah uji dalam {len(AREAS)} area, {len(PBC)} dokumen PBC, pemetaan silang ISO-NIST, pemetaan regulasi Indonesia ({len(REGULASI)} baris) dan matriks notifikasi, template temuan lima unsur, glosarium. "
             "Versi Excel (audit-program-bcp-cyber.xlsx) berisi kolom isian, daftar pilihan status dan ringkasan otomatis.", s_p),
           Spacer(1, 4), P("Petunjuk penggunaan", s_h2)]
 story.append(table([[P("Bagian", s_hdr), P("Penjelasan", s_hdr)]] + [[P(k, s_bold), P(v)] for k, v in PETUNJUK], [45 * mm, W - 45 * mm]))
@@ -126,6 +126,23 @@ story += [PageBreak(), P("Pemetaan silang ISO dan NIST", s_h2),
 hd = ["Topik", "ISO 22301:2019", "ISO/IEC 27001:2022", "ISO/IEC 27031:2025", "SP 800-34r1", "CSF 2.0", "SP 800-53r5 CP", "SP 800-184 / 800-61r3", "Langkah"]
 rows = [[P(h, s_hdr) for h in hd]] + [[P(r[0], s_bold)] + [P(x, s_small) for x in r[1:]] for r in MAPPING]
 story.append(table(rows, [38 * mm, 27 * mm, 27 * mm, 20 * mm, 30 * mm, 38 * mm, 38 * mm, 36 * mm, 19 * mm]))
+
+# Regulasi Indonesia
+story += [PageBreak(), P("Pemetaan regulasi Indonesia", s_h2),
+          P("Mulai dari langkah M01: pilih jenis aplikasi, lalu pakai baris register yang sesuai. Status cek sumber tercantum per baris.", s_it)]
+rows = [[P(h, s_hdr) for h in ["Jenis aplikasi", "Cirinya", "Regulator dan regulasi utama", "Baris"]]]
+rows += [[P(a, s_bold), P(b, s_small), P(c, s_small), P(d, s_small)] for a, b, c, d in SEKTOR]
+story.append(table(rows, [55 * mm, 80 * mm, 105 * mm, W - 240 * mm]))
+story += [Spacer(1, 6)]
+rows = [[P(h, s_hdr) for h in ["ID", "Berlaku bila", "Regulasi dan pasal", "Kewajiban pokok", "Kaitan BCP / siber", "Langkah", "Status cek"]]]
+for rid, bila, reg, pasal, kew, kait, lang, st in REGULASI:
+    rows.append([P(rid, s_bold), P(bila, s_small), Paragraph(f"<b>{escape(reg)}</b><br/>{escape(pasal)}", s_small),
+                 P(kew, s_small), P(kait, s_small), P(lang, s_small), P(st, s_small)])
+story.append(table(rows, [10 * mm, 24 * mm, 42 * mm, 88 * mm, 50 * mm, 18 * mm, W - 232 * mm]))
+story += [PageBreak(), P("Matriks notifikasi insiden dan kegagalan pelindungan data", s_h2)]
+rows = [[P(h, s_hdr) for h in ["Pemicu", "Penerima", "Batas waktu", "Dasar", "Berlaku untuk"]]]
+rows += [[P(x, s_small) for x in row] for row in NOTIFIKASI]
+story.append(table(rows, [55 * mm, 60 * mm, 45 * mm, 60 * mm, W - 220 * mm]))
 
 # Template temuan
 story += [PageBreak(), P("Template temuan lima unsur", s_h2),
