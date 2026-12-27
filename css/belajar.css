@@ -76,3 +76,5 @@ button.primary{background:var(--green);color:#fff;border-color:var(--green);font
 footer{max-width:860px;margin:0 auto;padding:0 18px;font-size:.76rem;color:var(--muted)}
 .link{border:none;background:none;color:var(--green);cursor:pointer;font:inherit;text-decoration:underline}
 @media (max-width:600px){header{padding:12px}.hl h1{font-size:1.2rem}main{padding:12px}.card{padding:12px}.boxes{grid-template-columns:repeat(3,1fr)}}
+
+.tabs a.alt{margin-left:0;background:#141e29;color:#7fd3b5;border-color:#27374a}

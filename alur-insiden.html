@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Bab 5: Penjelajah Alur Insiden · BCP Cyber</title>
+<link rel="stylesheet" href="css/kamus.css">
+<link rel="stylesheet" href="css/alur.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <a href="index.html" class="home">← BCP Quest</a>
+    <h1>Bab 5: Penjelajah Alur Insiden</h1>
+    <small>Putar insiden langkah demi langkah: siapa bergerak, ke mana, dan aturan apa yang berlaku. PT Aplikasi Kita (fiktif).</small>
+  </div>
+  <nav class="links">
+    <a href="belajar.html">🎓 Jalur Belajar</a>
+    <a href="simulasi-3d.html">🏙️ Maket 3D</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <aside class="pane list" aria-label="Daftar skenario">
+    <h2 class="ph">Skenario insiden</h2>
+    <div id="list"></div>
+  </aside>
+
+  <section class="pane stage" aria-label="Diagram">
+    <div class="stage-head">
+      <div class="seg" role="tablist">
+        <button data-view="peta" class="on" role="tab">Peta</button>
+        <button data-view="urutan" role="tab">Urutan</button>
+      </div>
+      <div id="legend" class="legend"></div>
+    </div>
+    <div id="dia" class="dia"></div>
+    <div id="caption" class="caption"></div>
+    <div class="ctrl" id="ctrl">
+      <label class="spd">Kecepatan
+        <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      </label>
+      <button id="bBack" title="Mundur satu kejadian (←)">◀ Mundur</button>
+      <button id="bPlay" class="primary" title="Putar / jeda (spasi)">▶ Putar</button>
+      <button id="bStep" title="Maju satu kejadian (→)">Maju ▶</button>
+      <button id="bReset" title="Ulang dari awal">↺</button>
+      <span id="count" class="count"></span>
+    </div>
+  </section>
+
+  <aside class="pane detail" aria-label="Penjelasan langkah">
+    <div id="detail"></div>
+  </aside>
+
+  <section class="pane flow" aria-label="Linimasa kejadian">
+    <h2 class="ph">Linimasa kejadian <small>ketuk baris untuk melompat</small></h2>
+    <div class="tbl-wrap">
+      <table id="flow">
+        <thead><tr><th>No.</th><th>Waktu</th><th>Dari</th><th>Ke</th><th>Jenis</th><th>Apa yang terjadi</th><th>Rujukan</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<footer class="foot">Perusahaan, angka, dan kejadian fiktif. Isi standar ISO dan NIST diparafrasekan, bukan kutipan teks resmi. Pernyataan NIST CSF 2.0 dicocokkan dengan NIST CSF 2.0 Implementation Examples; UU PDP Pasal 46 dicocokkan dengan teks undang-undang. Progres tersimpan di browser ini saja.</footer>
+
+<script type="module">
+  import { initKamus } from "./js/kamus.js";
+  initKamus({ position: "right" });
+</script>
+<script type="module" src="js/alur.js"></script>
+</body>
+</html>
