@@ -23,7 +23,7 @@ Pelengkap `audit-program-bcp-cyber.xlsx` (area M, sheet Regulasi Indonesia dan M
 |---|---|---|---|
 | Semua aplikasi digital (PSE Lingkup Privat) | Punya aplikasi atau situs daring untuk transaksi, jual beli, komunikasi, atau memproses data pribadi pengguna. | Komdigi (PP 71/2019), BSSN (Peraturan BSSN 8/2020), lembaga PDP (UU PDP, PP 33/2026) | R01-R13 |
 | E-commerce / marketplace (PPMSE) | Menjual barang atau jasa, atau mempertemukan penjual dan pembeli, lewat sistem elektronik. | Kemendag (PP 80/2019) ditambah semua baris PSE | R01-R14 |
-| Pembayaran (PJP: dompet elektronik, payment gateway, transfer dana) | Memegang izin atau persetujuan Bank Indonesia sebagai Penyedia Jasa Pembayaran. | Bank Indonesia (PBI 23/6/PBI/2021, PBI 2/2024, PADG 24/2024 jo. PADG 29/2026, PBI 10/2025) ditambah semua baris PSE | R01-R13, R15-R20 |
+| Pembayaran (PJP: dompet elektronik, payment gateway, transfer dana) | Memegang izin atau persetujuan Bank Indonesia sebagai Penyedia Jasa Pembayaran. | Bank Indonesia (PBI 10/2025 jo. PADG 32/2025 mulai 31 Maret 2026; sebelumnya PBI 23/6/PBI/2021; PBI 2/2024, PADG 24/2024 jo. PADG 29/2026) ditambah semua baris PSE | R01-R13, R15-R20, R26 |
 | Pinjaman daring (LPBBTI / fintech lending) | Memegang izin OJK sebagai penyelenggara Layanan Pendanaan Bersama Berbasis Teknologi Informasi. | OJK (POJK 40/2024, POJK 4/POJK.05/2021, SEOJK 22/SEOJK.05/2021, POJK 42/2024, SEOJK 19/SEOJK.06/2025) ditambah semua baris PSE | R01-R13, R21-R25 |
 | Inovasi teknologi sektor keuangan lain (ITSK) | Mis. agregator, credit scoring, atau penyedia teknologi untuk lembaga keuangan, terdaftar di OJK. | OJK (POJK 30/2025, PADK 16/2026). BELUM DIPETAKAN: teks belum dibaca di sesi ini. | R01-R13 dan baca POJK 30/2025 |
 | Bank atau BPR | Di luar lingkup template ini. | OJK (mis. POJK 11/POJK.03/2022 untuk bank umum). BELUM DIPETAKAN. | - |
@@ -124,13 +124,13 @@ Pelengkap `audit-program-bcp-cyber.xlsx` (area M, sheet Regulasi Indonesia dan M
 - Langkah audit: M06
 - Status cek: Dibaca dari salinan resmi (ekstraksi teks). Cocokkan kata per kata sebelum dikutip di laporan. Catatan: Putusan MK 151/PUU-XXII/2024 disebut mengubah 'dan' menjadi 'dan/atau' di Pasal 53 (sumber sekunder, belum dibaca).
 
-**R12. PP 33/2026 Peraturan Pelaksanaan UU PDP** (Pasal belum dicek (Pasal 225: mulai berlaku))
+**R12. PP 33/2026 Peraturan Pelaksanaan UU PDP** (Pasal 114-119 (kegagalan pelindungan); Pasal 120-122 (penilaian dampak); Pasal 123, 130 (keamanan); Pasal 142-147 (pejabat PDP))
 
 - Berlaku bila: Semua yang memproses data pribadi (mulai 16 Jan 2027)
-- Kewajiban: Menurut ringkasan sekunder: diundangkan 16 Juli 2026, berlaku 16 Januari 2027. Notifikasi 3x24 jam dihitung sejak kegagalan pelindungan dinyatakan pasti berdasarkan dokumentasi (log, laporan forensik); wajib ada pencatatan internal kegagalan dan prosedur internal pencegahan dan penanganan; DPIA untuk pemrosesan berskala besar atau teknologi baru (AI, ML, IoT).
-- Kaitan BCP/siber: Log dan laporan forensik menjadi bukti kapan jam 3x24 mulai berjalan. Siapkan sebelum 16 Januari 2027.
-- Langkah audit: M05; M06
-- Status cek: Sumber sekunder (ringkasan pihak ketiga). Baca teks resmi dulu.
+- Kewajiban: Notifikasi tertulis kepada subjek data dan Lembaga paling lambat 3x24 jam, terhitung sejak kegagalan pelindungan diketahui secara pasti, patut dan wajar; isi minimal: data yang terungkap, kapan dan bagaimana, upaya penanganan dan pemulihan, ditambah kontak pejabat PDP atau narahubung (Pasal 114). Pemberitahuan kepada masyarakat bila mengganggu pelayanan publik dan/atau berdampak serius terhadap kepentingan masyarakat (Pasal 115). Dokumentasi kegagalan disampaikan kepada Lembaga (Pasal 116). Prosesor melapor kepada pengendali pada kesempatan pertama (Pasal 118). Penilaian dampak wajib sebelum pemrosesan berisiko tinggi (Pasal 120-121). Langkah keamanan antara lain pseudonimisasi, enkripsi dan pengujian berkala (Pasal 123).
+- Kaitan BCP/siber: Log dan laporan forensik menjadi bukti kapan jam 3x24 mulai berjalan. Kontrak vendor harus mewajibkan laporan insiden ke pengendali pada kesempatan pertama.
+- Langkah audit: M05; M06; M07
+- Status cek: Pasal dibaca dari salinan teks PP yang diunggah pemerintahdigital.id (bukan situs resmi pemerintah). Tanggal berlaku 16 Januari 2027 dari ringkasan sekunder; bagian penutup tidak terbaca.
 
 **R13. UU 27/2022 dan PP 33/2026** (Lembaga PDP)
 
@@ -158,7 +158,7 @@ Pelengkap `audit-program-bcp-cyber.xlsx` (area M, sheet Regulasi Indonesia dan M
 - Kewajiban: PJP harus punya prosedur, mekanisme dan infrastruktur penanganan kesinambungan kegiatan usaha (business continuity); kebijakan dan prosedur tertulis sistem informasi; pengamanan data; audit sistem informasi secara berkala.
 - Kaitan BCP/siber: Dasar wajib BCP dan audit SI untuk aplikasi pembayaran.
 - Langkah audit: M02; M08; A02
-- Status cek: Dibaca dari salinan resmi (ekstraksi teks). Cocokkan kata per kata sebelum dikutip di laporan. Status setelah PBI 10/2025 belum dicek.
+- Status cek: Dibaca dari salinan resmi (ekstraksi teks). Cocokkan kata per kata sebelum dikutip di laporan. Mulai 31 Maret 2026 kerangka penggantinya PBI 10/2025 jo. PADG 32/2025 (lihat R26); apakah PBI 23/6/PBI/2021 dicabut seluruhnya atau sebagian belum terkonfirmasi dari teks resmi.
 
 **R16. PBI 23/6/PBI/2021** (Pasal 48 ayat (2)-(4), (6))
 
@@ -166,7 +166,7 @@ Pelengkap `audit-program-bcp-cyber.xlsx` (area M, sheet Regulasi Indonesia dan M
 - Kewajiban: Sistem elektronik pemrosesan transaksi (inisiasi, otorisasi, kliring, penyelesaian akhir) ditempatkan pada pusat data dan pusat pemulihan bencana di wilayah NKRI. Pemrosesan di luar negeri hanya dengan persetujuan Bank Indonesia.
 - Kaitan BCP/siber: Region cloud cadangan di luar negeri tanpa persetujuan BI tidak memenuhi syarat sebagai DRC.
 - Langkah audit: M03; E05
-- Status cek: Dibaca dari salinan resmi (ekstraksi teks). Cocokkan kata per kata sebelum dikutip di laporan. Status setelah PBI 10/2025 belum dicek.
+- Status cek: Dibaca dari salinan resmi (ekstraksi teks). Cocokkan kata per kata sebelum dikutip di laporan. Mulai 31 Maret 2026 kerangka penggantinya PBI 10/2025 jo. PADG 32/2025 (lihat R26); apakah PBI 23/6/PBI/2021 dicabut seluruhnya atau sebagian belum terkonfirmasi dari teks resmi. Belum dicek apakah syarat pemrosesan dan DRC di wilayah NKRI dipertahankan di kerangka baru.
 
 **R17. PBI 23/6/PBI/2021** (Pasal 71 ayat (1) huruf d, e, g, h (PJP sistemik); ayat (2) dan (3) untuk PJP kritikal dan umum)
 
@@ -174,7 +174,7 @@ Pelengkap `audit-program-bcp-cyber.xlsx` (area M, sheet Regulasi Indonesia dan M
 - Kewajiban: PJP sistemik wajib punya pusat data dan pusat pemulihan bencana pada lokasi terpisah, uji coba rencana pemulihan bencana paling sedikit 1 kali setahun, audit TI oleh auditor independen eksternal paling sedikit 1 kali setahun, dan pengujian keamanan (penetration test) paling sedikit 1 kali setahun. PJP kritikal dan umum punya ketentuan serupa yang disesuaikan; PJP umum boleh memakai auditor TI independen internal.
 - Kaitan BCP/siber: Frekuensi uji DRP dan audit TI menjadi kriteria hukum, bukan hanya praktik baik.
 - Langkah audit: M03; M04; M08; J01-J05
-- Status cek: Dibaca dari salinan resmi (ekstraksi teks). Cocokkan kata per kata sebelum dikutip di laporan. Frekuensi untuk PJP kritikal dan umum belum dicocokkan; status setelah PBI 10/2025 belum dicek.
+- Status cek: Dibaca dari salinan resmi (ekstraksi teks). Cocokkan kata per kata sebelum dikutip di laporan. Frekuensi untuk PJP kritikal dan umum belum dicocokkan. Mulai 31 Maret 2026 kerangka penggantinya PBI 10/2025 jo. PADG 32/2025 (lihat R26); apakah PBI 23/6/PBI/2021 dicabut seluruhnya atau sebagian belum terkonfirmasi dari teks resmi.
 
 **R18. PBI 2/2024 Keamanan Sistem Informasi dan Ketahanan Siber** (Pasal 5; Pasal 11; Pasal 17 ayat (2); Pasal 24; Pasal 37 ayat (1) dan (3); Pasal 38 ayat (1)-(3); Pasal 39)
 
@@ -198,7 +198,15 @@ Pelengkap `audit-program-bcp-cyber.xlsx` (area M, sheet Regulasi Indonesia dan M
 - Kewajiban: Pengamanan pihak ketiga di setiap tahap siklus kerja; uji pemulihan boleh melibatkan pihak lain. Perjanjian dengan penyelenggara penunjang yang kritikal atau penting memuat rencana keberlangsungan bisnis dan rencana pemulihan bencana.
 - Kaitan BCP/siber: Kontrak vendor OTP, cloud, dan payment switch harus memuat BCP/DRP.
 - Langkah audit: M07; K01-K04
-- Status cek: Dibaca dari salinan resmi (ekstraksi teks). Cocokkan kata per kata sebelum dikutip di laporan. Ketentuan penutup PBI 10/2025 (peraturan yang dicabut) belum terbaca.
+- Status cek: Dibaca dari salinan resmi (ekstraksi teks). Cocokkan kata per kata sebelum dikutip di laporan. PBI 10/2025 berlaku 31 Maret 2026 (halaman BI). Ketentuan penutup (peraturan yang dicabut) belum terbaca.
+
+**R26. PBI 10/2025 Pengaturan Industri Sistem Pembayaran jo. PADG 32/2025** (PBI 10/2025 Pasal 23 dan ketentuan penutup (masa penyesuaian); PADG 32/2025 menurut FAQ resmi BI nomor 16, 18, 20-22, 27)
+
+- Berlaku bila: PSP (izin BI), mulai 31 Maret 2026
+- Kewajiban: PBI 10/2025 berlaku 31 Maret 2026; PSP yang belum memenuhi persyaratan diberi waktu penyesuaian paling lama 3 tahun (dapat diperpanjang BI paling lama 2 tahun). Menurut FAQ PADG 32/2025: business continuity management mencakup data center dan disaster recovery center pada lokasi terpisah dengan kapasitas setara memperhatikan analisis dampak bisnis; rencana pemulihan bencana aplikasi dan infrastruktur diuji ke DRC paling sedikit 1 kali setahun; audit TI oleh auditor internal independen atau auditor eksternal terdaftar; laporan audit sistem informasi paling lambat 10 hari kerja setelah audit selesai; Penyelenggara Penunjang kritikal dan penting wajib terdaftar. PADG 32/2025 mencabut PADG 24/7/PADG/2022.
+- Kaitan BCP/siber: Kriteria DC/DRC, uji DRP tahunan dan audit TI untuk audit atas periode setelah 31 Maret 2026. Untuk periode sebelumnya pakai R15-R17.
+- Langkah audit: M03; M04; M07; M08; J01-J05
+- Status cek: Tanggal berlaku dan masa penyesuaian dari halaman PBI 10/2025 di bi.go.id; isi PADG dari FAQ resmi BI (FAQ menyebut nomor 32 dan sekali 35, cocokkan). Pasal PADG 32/2025 belum dibaca langsung.
 
 ### Pinjaman daring (OJK)
 
@@ -249,7 +257,8 @@ Pelengkap `audit-program-bcp-cyber.xlsx` (area M, sheet Regulasi Indonesia dan M
 | Insiden siber | Pengawas Bank Indonesia (notifikasi awal) | Paling lama 1 jam setelah diketahui | PBI 2/2024 Pasal 40 huruf b; FAQ PBI 2/2024 | PJP dan pihak lain yang diatur BI |
 | Insiden siber | Pengawas Bank Indonesia (laporan insiden) | Paling lama 3 hari kalender setelah terjadi | PBI 2/2024 Pasal 40 huruf b | PJP dan pihak lain yang diatur BI |
 | Kejadian kritis, penyalahgunaan atau kejahatan TI | OJK (direktorat pengawas) | Paling lambat 5 hari kerja setelah diketahui | POJK 4/POJK.05/2021 Pasal 31 ayat (2) | LPBBTI |
-| Kegagalan pelindungan data pribadi | Subjek data dan lembaga PDP (masyarakat dalam hal tertentu) | Paling lambat 3x24 jam | UU 27/2022 Pasal 46; PP 33/2026 (mulai 16 Jan 2027) | Semua pengendali data pribadi |
+| Kegagalan pelindungan data pribadi | Subjek data dan lembaga PDP (masyarakat dalam hal tertentu) | Paling lambat 3x24 jam, sejak diketahui secara pasti, patut dan wajar | UU 27/2022 Pasal 46; PP 33/2026 Pasal 114-116 (mulai 16 Jan 2027) | Semua pengendali data pribadi |
+| Kegagalan pelindungan data pribadi di sisi prosesor (vendor) | Pengendali data | Pada kesempatan pertama | PP 33/2026 Pasal 118 (mulai 16 Jan 2027) | Prosesor data, mis. penyedia cloud dan SaaS |
 | Kegagalan atau gangguan serius akibat perbuatan pihak lain | Aparat penegak hukum dan K/L terkait | Segera, dalam kesempatan pertama | PP 71/2019 Pasal 24 ayat (3) | Semua PSE |
 | Kegagalan pelindungan data pribadi | Pemilik data pribadi | Tertulis (tanpa angka waktu) | PP 71/2019 Pasal 14 ayat (5) | Semua PSE; kini diatur lebih rinci oleh UU PDP |
 
@@ -259,12 +268,12 @@ Pelengkap `audit-program-bcp-cyber.xlsx` (area M, sheet Regulasi Indonesia dan M
 |---|---|---|
 | M01 | Penentuan sektor dan status PSE | PP 71/2019 Pasal 2 ayat (5), Pasal 6 ayat (1); POJK 40/2024 Pasal 11; ISO 22301:2019 4.2.2 |
 | M02 | Register regulasi lengkap | ISO 22301:2019 4.2.2; ISO/IEC 27001:2022 A.5.31; PP 71/2019 Pasal 3, 13, 19; PBI 23/6/PBI/2021 Pasal 29 huruf d; PBI 2/2024 |
-| M03 | Lokasi pusat data dan pusat pemulihan bencana | PBI 23/6/PBI/2021 Pasal 48 ayat (4) dan (6), Pasal 71; POJK 4/POJK.05/2021 Pasal 22-23; SEOJK 22/SEOJK.05/2021 Romawi V angka 24-25; PP 71/2019 Pasal 21 |
-| M04 | Uji DRP memenuhi frekuensi regulator | PBI 23/6/PBI/2021 Pasal 71 (PJP sistemik: paling sedikit 1 kali setahun); PBI 2/2024 Pasal 38-39; POJK 4/POJK.05/2021 Pasal 16; SEOJK 22/SEOJK.05/2021 Romawi V angka 38-40 |
+| M03 | Lokasi pusat data dan pusat pemulihan bencana | PBI 23/6/PBI/2021 Pasal 48 ayat (4) dan (6), Pasal 71 (sampai 30 Maret 2026); PBI 10/2025 jo. PADG 32/2025 (mulai 31 Maret 2026); POJK 4/POJK.05/2021 Pasal 22-23; SEOJK 22/SEOJK.05/2021 Romawi V angka 24-25; PP 71/2019 Pasal 21 |
+| M04 | Uji DRP memenuhi frekuensi regulator | PBI 23/6/PBI/2021 Pasal 71 (PJP sistemik: paling sedikit 1 kali setahun); PADG 32/2025 (uji DRP ke DRC paling sedikit 1 kali setahun, mulai 31 Maret 2026); PBI 2/2024 Pasal 38-39; POJK 4/POJK.05/2021 Pasal 16; SEOJK 22/SEOJK.05/2021 Romawi V angka 38-40 |
 | M05 | Matriks notifikasi insiden dan kegagalan PDP | PBI 2/2024 Pasal 40 huruf b (1 jam / 3 hari kalender); POJK 4/POJK.05/2021 Pasal 31 (5 hari kerja); UU 27/2022 Pasal 46 (3x24 jam); PP 71/2019 Pasal 24 ayat (3); ISO/IEC 27001:2022 A.5.24, A.5.26 |
-| M06 | Pejabat pelindungan data dan DPIA | UU 27/2022 Pasal 53 ayat (1); PP 33/2026 (DPIA, prosedur internal; berlaku 16 Januari 2027) |
-| M07 | Pihak ketiga, alih daya dan prosesor data | PBI 10/2025 Pasal 70 ayat (2) huruf c; PBI 2/2024 Pasal 10, 27; POJK 40/2024 Pasal 56; SEOJK 19/SEOJK.06/2025 Romawi IV; UU 27/2022 Pasal 51 |
-| M08 | Audit TI, uji keamanan dan sertifikasi | PBI 23/6/PBI/2021 Pasal 47 ayat (1) huruf e, Pasal 71; PBI 2/2024 Pasal 17 ayat (2); POJK 4/POJK.05/2021 Pasal 19; Peraturan BSSN 8/2020 Pasal 6-11, 26-28 |
+| M06 | Pejabat pelindungan data dan DPIA | UU 27/2022 Pasal 53 ayat (1); PP 33/2026 Pasal 120-122 (penilaian dampak) dan Pasal 142-147 (pejabat PDP), berlaku 16 Januari 2027 |
+| M07 | Pihak ketiga, alih daya dan prosesor data | PBI 10/2025 Pasal 70 ayat (2) huruf c; PP 33/2026 Pasal 118; PBI 2/2024 Pasal 10, 27; POJK 40/2024 Pasal 56; SEOJK 19/SEOJK.06/2025 Romawi IV; UU 27/2022 Pasal 51 |
+| M08 | Audit TI, uji keamanan dan sertifikasi | PBI 23/6/PBI/2021 Pasal 47 ayat (1) huruf e, Pasal 71; PADG 32/2025 (audit TI, laporan 10 hari kerja); PBI 2/2024 Pasal 17 ayat (2); POJK 4/POJK.05/2021 Pasal 19; Peraturan BSSN 8/2020 Pasal 6-11, 26-28 |
 | M09 | Retensi dan restore data transaksi | PP 80/2019 Pasal 25 ayat (1) (10 tahun data transaksi keuangan, 5 tahun nonkeuangan), Pasal 30 ayat (2); SEOJK 19/SEOJK.06/2025 Romawi VII angka 9 |
 | M10 | Pelaporan berkala ke regulator | PADG 24/2024 jo. PADG 29/2026 (laporan tahunan KKS paling lambat 31 Januari); POJK 42/2024 Pasal 33-34 (penilaian sendiri profil risiko, paling lambat 15 Februari) |
 
@@ -286,12 +295,17 @@ Prosedur lengkap, bukti PBC (P37-P42) dan sampel ada di Excel dan PDF.
 - [SEOJK 22/SEOJK.05/2021 (ojk.go.id)](https://ojk.go.id/id/regulasi/Documents/Pages/Penerapan-Manajemen-Risiko-Dalam-Penggunaan-TI-Oleh-LJK-Nonbank/SEOJK%2022%20-%2005%20-%202021.pdf): Romawi I, II, V, VIII.
 - [POJK 42/2024 Manajemen Risiko PVML (peraturan.go.id)](https://peraturan.go.id/files/peraturan-ojk-no-42-tahun-2024.pdf): Pasal 1, 4, 12, 15, 17, 21, 33-36, 41, 44-46.
 - [SEOJK 19/SEOJK.06/2025 Penyelenggaraan LPBBTI (ojk.go.id)](https://www.ojk.go.id/id/regulasi/Documents/Pages/SEOJK-19-SEOJK06-2025-Penyelenggaraan-LPBBTI/SEOJK%2019-SEOJK06-2025%20Penyelenggaraan%20Layanan%20Pendanaan%20Bersama%20Berbasis%20Teknologi%20Informasi.pdf): Romawi I, II, IV, VII, XIII.
-- [PP 33/2026 Pelaksanaan UU PDP (ringkasan SIP Law Firm, sekunder)](https://siplawfirm.id/resources/pp-33-2026-pelindungan-data-pribadi): Tanggal berlaku dan pokok isi. Teks PP belum dibaca.
+- [PP 33/2026 Pelaksanaan UU PDP (salinan teks di pemerintahdigital.id)](https://pemerintahdigital.id/assets/resources/PP33_2026-PeraturanPelaksanaanUU27_2022_PerlindunganDataPribadi.pdf): Pasal 114-123, 130, 142-147. Bagian penutup tidak terbaca.
+- [PP 33/2026 (ringkasan SIP Law Firm, sekunder)](https://siplawfirm.id/resources/pp-33-2026-pelindungan-data-pribadi): Tanggal diundangkan dan berlaku.
+- [Halaman PBI 10/2025 (bi.go.id)](https://www.bi.go.id/id/publikasi/peraturan/Pages/PBI_102025.aspx): Berlaku 31 Maret 2026, masa penyesuaian.
+- [FAQ PADG 32/2025 (bi.go.id)](https://www.bi.go.id/id/publikasi/peraturan/Documents/FAQ-PADG-322025.pdf): FAQ 16, 18, 20-22, 27: DC/DRC, uji DRP, audit TI, penunjang, pencabutan PADG 24/7/PADG/2022.
+- [Hadiputranto Hadinoto & Partners, alert 2026 (sekunder)](https://www.hhp.co.id/en/alerts/2026/an-updated-regulatory-architecture-for-payment-system-industry): Menyebut PBI 22/23/PBI/2020 dicabut, PBI 23/6/PBI/2021 dan 23/7/PBI/2021 diganti sebagian.
 
 ## Batasan
 
 - Pasal regulasi Indonesia dibaca dari salinan resmi lewat ekstraksi teks otomatis dan dikutip pendek atau diparafrasekan. Cocokkan kata per kata dengan teks resmi sebelum mengutip di laporan.
-- PP 33/2026 dan Putusan MK 151/PUU-XXII/2024 hanya dari ringkasan sekunder. Teks resminya belum dibaca.
-- Belum dicek apakah PBI 10/2025 mencabut atau mengubah PBI 23/6/PBI/2021, dan apakah ada POJK baru yang menggantikan POJK 4/POJK.05/2021 untuk LPBBTI. Periksa ketentuan penutup kedua peraturan baru itu.
+- Pasal PP 33/2026 dibaca dari salinan teks di situs non-pemerintah; tanggal berlaku 16 Januari 2027 dari ringkasan sekunder. Putusan MK 151/PUU-XXII/2024 hanya dari ringkasan sekunder.
+- Status PBI 23/6/PBI/2021 setelah 31 Maret 2026 belum terkonfirmasi dari teks resmi: satu ringkasan menyebut dicabut, firma hukum menyebut diganti sebagian. Ketentuan penutup PBI 10/2025 tidak terbaca (salinan terpotong). Untuk periode audit setelah 31 Maret 2026, pakai PBI 10/2025 jo. PADG 32/2025 (R26) dan sebut pasalnya setelah membaca teks lengkap.
+- POJK 4/POJK.05/2021: halaman OJK masih mencantumkannya tanpa catatan pencabutan, dan pencarian 27 Desember 2026 tidak menemukan POJK pengganti untuk LPBBTI. Statusnya diperlakukan berlaku, tetapi konfirmasi ke OJK atau JDIH sebelum dikutip.
 - Peraturan BSSN 8/2020 dibaca dari situs pihak ketiga; status berlakunya belum dicek ke JDIH BSSN.
 - POJK 30/2025 (ITSK), regulasi bank (mis. POJK 11/POJK.03/2022) dan Perpres 82/2022 (infrastruktur informasi vital) belum dipetakan.

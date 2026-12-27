@@ -176,7 +176,7 @@ MSEL = [
  "Vendor helpdesk", "Petugas PDP",
  "Apakah ini kegagalan pelindungan data pribadi? Kapan 3x24 jam mulai dihitung? Siapa pengendali dan siapa prosesor?",
  "Perusahaan pengendali, vendor prosesor; tanggung jawab tetap pada pengendali; waktu mulai dihitung berdasarkan dokumentasi; catat keputusan.",
- "UU 27/2022 Pasal 46, 51 ayat (3); PP 33/2026 (sekunder); AP M05", "S2-T1"),
+ "UU 27/2022 Pasal 46, 51 ayat (3); PP 33/2026 Pasal 114 ayat (2), Pasal 118 (mulai 16 Jan 2027); AP M05", "S2-T1"),
 (16, "S2", 1, "Selasa 18.00",
  "Akses ke aplikasi helpdesk dinonaktifkan sementara oleh vendor. Antrean keluhan menumpuk.",
  "Layanan pelanggan", "Koordinator BCM",
