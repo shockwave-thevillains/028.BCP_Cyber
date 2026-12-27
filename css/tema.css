@@ -1,0 +1,31 @@
+/* Tema gelap untuk semua halaman. Warna terang tetap seperti semula (nilai cadangan di var(--x-…, #…)). */
+.tema-btn{font:600 .84rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:40px;min-width:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line,#e2d9c4);background:var(--x-fffdf7,#fffdf7);color:var(--ink,#26302a);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;line-height:1;touch-action:manipulation}
+.tema-btn:hover{border-color:var(--green,#2f6f5e)}
+.tema-btn:focus-visible{outline:2px solid var(--green,#2f6f5e);outline-offset:2px}
+.tema-btn.floating{position:fixed;z-index:60;top:10px;right:10px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+@media (max-width:520px){.tema-btn span{display:none}.tema-btn{padding:8px 11px}}
+
+html[data-theme="dark"]{
+  color-scheme:dark;
+  /* variabel yang dipakai halaman-halaman lama */
+  --bg:#0d141c;--panel:#141e29;--panel2:#1a2633;--line:#2a3a4d;--ink:#e3eaf1;--muted:#93a5b7;
+  --green:#3fae8a;--accent:#3fae8a;--ok:#4fc08d;--bad:#e8776a;--coral:#e8776a;--wajib:#e8776a;--soa:#e0a83a;--bp:#4fc08d;
+  --navy:#7fb0ea;--amber:#e0a83a;--mid:#e0a83a;--dark:#2a7f63;
+  /* pengganti warna terang yang ditulis langsung */
+  --x-fff:#1a2633;--x-fffdf7:#141e29;--x-fbf8f0:#141e29;--x-f1ebdc:#1f2d3c;--x-f7f2e6:#1b2836;--x-f6f1e4:#1b2836;
+  --x-f5f0e4:#0d141c;--x-f3ede0:#1d2a38;--x-efe9da:#1f2d3c;--x-eee8da:#243344;--x-eee6d3:#22303f;--x-ece6d6:#0f1922;
+  --x-e6dfcd:#24364a;--x-e3efe7:#183a30;--x-e3eedd:#132331;--x-eef5ef:#173327;--x-e8e4f3:#2a2444;--x-f8e2dc:#3a1f1d;
+  --x-fde6e0:#3a1f1d;--x-e2d9c4:#2a3a4d;--x-e0d7c2:#2a3a4d;--x-glass:rgba(20,30,41,.92);
+  --x-22291f:#2a7f63;--x-26302a:#e3eaf1;--x-2b332c:#e3eaf1;--x-55594f:#b9c7d4;--x-9a6a10:#e8b85a;--x-6f6a5c:#8fa2b5;
+  --x-4b5046:#c9d6e2;--x-6b7366:#93a5b7;--x-55457a:#c3b3ea;
+}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] a{color:#7fd3b5}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f1720;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .term-pop{background:#e3eaf1;color:#0d141c}
+html[data-theme="dark"] .term-pop em{color:#4a5a69}
+html[data-theme="dark"] .term{border-bottom-color:#7fd3b5}
+html[data-theme="dark"] .term:hover{background:#1f3a33}
+/* tombol hijau berteks putih: pakai hijau yang lebih gelap supaya kontras cukup */
+html[data-theme="dark"] button.primary,html[data-theme="dark"] .steps button.on,html[data-theme="dark"] .run{background:#2a7f63;border-color:#2a7f63}
+html[data-theme="dark"] .misi-btn{background:#2a7f63!important;border-color:#2a7f63!important}

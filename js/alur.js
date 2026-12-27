@@ -53,7 +53,7 @@ const qpt = (a, c, b, t) => ({ x: (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * c.
 
 // ---------- render ----------
 function renderLegend() {
-  $("#legend").innerHTML = Object.values(TYPES).map((t) => `<span><i style="background:${t.color}"></i>${esc(t.label)}</span>`).join("");
+  $("#legend").innerHTML = Object.entries(TYPES).map(([k, t]) => `<span><i style="background:var(--ty-${k})"></i>${esc(t.label)}</span>`).join("");
 }
 
 function renderList() {
@@ -130,13 +130,13 @@ function renderMap() {
   s += `<g transform="translate(0,14)">`;
   s += LINKS.map(([a, b]) => `<line class="link" x1="${L.pos[a].x}" y1="${L.pos[a].y}" x2="${L.pos[b].x}" y2="${L.pos[b].y}"/>`).join("");
   evs.forEach((e) => {
-    const a = L.pos[e.f], b = L.pos[e.to], col = TYPES[e.ty].color, old = e !== last;
-    if (e.f === e.to) s += `<circle class="pulse ev-line ${old ? "old" : ""}" cx="${a.x}" cy="${a.y}" r="${L.bw / 2 + 8}" stroke="${col}"/>`;
-    else { const c = curve(a, b), cp = { x: c.cx, y: c.cy }, a2 = edgePt(a, cp, L), b2 = edgePt(b, cp, L); s += `<path class="ev-line ${old ? "old" : ""}" d="M${a2.x.toFixed(1)},${a2.y.toFixed(1)} Q${c.cx.toFixed(1)},${c.cy.toFixed(1)} ${b2.x.toFixed(1)},${b2.y.toFixed(1)}" stroke="${col}" marker-end="url(#ah-${e.ty})"/>`; }
+    const a = L.pos[e.f], b = L.pos[e.to], col = `var(--ty-${e.ty})`, old = e !== last;
+    if (e.f === e.to) s += `<circle class="pulse ev-line ${old ? "old" : ""}" cx="${a.x}" cy="${a.y}" r="${L.bw / 2 + 8}" style="stroke:${col}"/>`;
+    else { const c = curve(a, b), cp = { x: c.cx, y: c.cy }, a2 = edgePt(a, cp, L), b2 = edgePt(b, cp, L); s += `<path class="ev-line ${old ? "old" : ""}" d="M${a2.x.toFixed(1)},${a2.y.toFixed(1)} Q${c.cx.toFixed(1)},${c.cy.toFixed(1)} ${b2.x.toFixed(1)},${b2.y.toFixed(1)}" style="stroke:${col}" marker-end="url(#ah-${e.ty})"/>`; }
   });
   s += Object.keys(NODES).map((n) => nodeSvg(n, L, st, hot, last && last.si === k ? last.f : null, k >= 0)).join("");
   s += `<circle id="tok" r="7" fill="none" opacity="0"/></g>`;
-  s += `<defs>${Object.entries(TYPES).map(([t, v]) => `<marker id="ah-${t}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${v.color}"/></marker>`).join("")}</defs></svg>`;
+  s += `<defs>${Object.entries(TYPES).map(([t, v]) => `<marker id="ah-${t}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ty-${t})"/></marker>`).join("")}</defs></svg>`;
   $("#dia").className = "dia";
   $("#dia").innerHTML = s;
   return L;
@@ -147,22 +147,22 @@ function renderSeq() {
   const lw = 118, top = 58, rh = 44, w = Math.max(seen.length * lw + 20, 600), shown = FLAT.slice(0, S.p);
   const h = top + Math.max(shown.length, 1) * rh + 30, X = (k) => 10 + lw / 2 + seen.indexOf(k) * lw;
   let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram urutan">`;
-  s += `<defs>${Object.entries(TYPES).map(([t, v]) => `<marker id="sq-${t}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${v.color}"/></marker>`).join("")}</defs>`;
+  s += `<defs>${Object.entries(TYPES).map(([t, v]) => `<marker id="sq-${t}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ty-${t})"/></marker>`).join("")}</defs>`;
   seen.forEach((k) => { const x = X(k); s += `<line class="lane-line" x1="${x}" y1="${top - 8}" x2="${x}" y2="${h - 10}"/><g class="lane-head"><rect x="${x - lw / 2 + 6}" y="8" width="${lw - 12}" height="34" rx="8"/><text x="${x}" y="30" text-anchor="middle">${NODES[k].ic} ${esc(NODES[k].sh)}</text></g>`; });
   shown.forEach((e, i) => {
-    const y = top + i * rh + 22, a = X(e.f), b = X(e.to), col = TYPES[e.ty].color, cur = i === S.p - 1;
+    const y = top + i * rh + 22, a = X(e.f), b = X(e.to), col = `var(--ty-${e.ty})`, cur = i === S.p - 1;
     const info = e.i.length > 46 ? e.i.slice(0, 44) + "…" : e.i;
     s += `<g class="seq-row ${cur ? "cur" : ""}" data-row="${i}"><rect class="bg" x="0" y="${y - 22}" width="${w}" height="${rh}" fill="transparent"/>`;
     s += `<text class="t" x="4" y="${y - 8}">${esc(e.t)}</text>`;
-    if (a === b) s += `<path d="M${a},${y - 6} h26 v14 h-24" fill="none" stroke="${col}" stroke-width="2" marker-end="url(#sq-${e.ty})"/><text x="${a + 32}" y="${y + 4}">${esc(info)}</text>`;
+    if (a === b) s += `<path d="M${a},${y - 6} h26 v14 h-24" fill="none" style="stroke:${col}" stroke-width="2" marker-end="url(#sq-${e.ty})"/><text x="${a + 32}" y="${y + 4}">${esc(info)}</text>`;
     else {
       const tx = Math.min(a, b) + 6;
-      s += `<line x1="${a}" y1="${y + 4}" x2="${b}" y2="${y + 4}" stroke="${col}" stroke-width="${cur ? 2.6 : 1.8}" marker-end="url(#sq-${e.ty})"/>`;
+      s += `<line x1="${a}" y1="${y + 4}" x2="${b}" y2="${y + 4}" style="stroke:${col}" stroke-width="${cur ? 2.6 : 1.8}" marker-end="url(#sq-${e.ty})"/>`;
       s += `<text x="${tx}" y="${y - 3}">${esc(info)}</text>`;
     }
-    s += `<circle cx="${a}" cy="${y + 4}" r="9" fill="${col}"/><text class="no" x="${a}" y="${y + 7.5}" text-anchor="middle">${i + 1}</text></g>`;
+    s += `<circle cx="${a}" cy="${y + 4}" r="9" style="fill:${col}"/><text class="no" x="${a}" y="${y + 7.5}" text-anchor="middle">${i + 1}</text></g>`;
   });
-  if (!shown.length) s += `<text x="${w / 2}" y="${top + 26}" text-anchor="middle" fill="#8fa2b5" font-size="13">Tekan Putar atau Maju untuk mulai.</text>`;
+  if (!shown.length) s += `<text x="${w / 2}" y="${top + 26}" text-anchor="middle" style="fill:var(--muted)" font-size="13">Tekan Putar atau Maju untuk mulai.</text>`;
   s += `</svg>`;
   $("#dia").className = "dia seq";
   $("#dia").innerHTML = s;
@@ -173,7 +173,7 @@ function renderSeq() {
 function renderCaption() {
   const e = S.p ? FLAT[S.p - 1] : null;
   $("#caption").innerHTML = e
-    ? `<span class="pill" style="background:${TYPES[e.ty].color}">${esc(TYPES[e.ty].label)}</span><b>${esc(e.t)}</b> · ${esc(NODES[e.f].label)}${e.f !== e.to ? " → " + esc(NODES[e.to].label) : ""}: ${esc(e.i)}`
+    ? `<span class="pill" style="background:var(--ty-${e.ty})">${esc(TYPES[e.ty].label)}</span><b>${esc(e.t)}</b> · ${esc(NODES[e.f].label)}${e.f !== e.to ? " → " + esc(NODES[e.to].label) : ""}: ${esc(e.i)}`
     : `<span class="sub">Belum ada kejadian. Diagram menunjukkan semua orang, sistem, dan pihak luar yang bisa terlibat.</span>`;
 }
 
@@ -181,7 +181,7 @@ function renderFlow(fresh) {
   const rows = FLAT.slice(0, S.p);
   const tb = $("#flow tbody");
   tb.innerHTML = rows.length ? rows.map((e, i) => {
-    const col = TYPES[e.ty].color;
+    const col = `var(--ty-${e.ty})`;
     return `<tr data-row="${i}" class="${i === S.p - 1 ? "cur" : ""} ${fresh && i === S.p - 1 ? "fresh" : ""}">
       <td><span class="no" style="background:${col}">${i + 1}</span></td><td class="t" data-h="Waktu">${esc(e.t)}</td>
       <td data-h="Dari">${esc(NODES[e.f].label)}</td><td data-h="Ke">${esc(e.f === e.to ? "(internal)" : NODES[e.to].label)}</td>
@@ -201,8 +201,8 @@ function animateToken(L) {
   if (S.anim) cancelAnimationFrame(S.anim);
   const e = S.p ? FLAT[S.p - 1] : null, tok = document.getElementById("tok");
   if (!e || !tok || !L || typeof requestAnimationFrame !== "function") return;
-  const a = L.pos[e.f], b = L.pos[e.to], c = curve(a, b), col = TYPES[e.ty].color, dur = 900 / S.speed;
-  tok.setAttribute("fill", col); tok.setAttribute("opacity", "1");
+  const a = L.pos[e.f], b = L.pos[e.to], c = curve(a, b), dur = 900 / S.speed;
+  tok.style.fill = `var(--ty-${e.ty})`; tok.setAttribute("opacity", "1");
   const t0 = performance.now();
   const tick = (now) => {
     const t = Math.min(1, (now - t0) / dur);

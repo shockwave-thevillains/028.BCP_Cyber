@@ -98,15 +98,15 @@ function calcBind() {
 
 /* ---------- peta standar ---------- */
 function drawMap(el) {
-  const W = 740, H = 410, C = { w: "#2f6f5e", b: "#3c8a68", n: "#2c4a6e", r: "#c4553f" };
+  const W = 740, H = 410, C = { w: "var(--green)", b: "var(--ok)", n: "var(--navy)", r: "var(--bad)" };
   const N = Object.fromEntries(STD_NODES.map((n) => [n.id, n]));
   const cx = (n) => n.x + n.w / 2, cy = (n) => n.y + 24;
   el.innerHTML = `<div class="mapwrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peta hubungan standar">
-    ${STD_LINKS.map(([a, b]) => `<line x1="${cx(N[a])}" y1="${cy(N[a])}" x2="${cx(N[b])}" y2="${cy(N[b])}" stroke="#b9ae93" stroke-width="2"/>`).join("")}
-    ${STD_NODES.map((n) => `<g class="node" data-id="${n.id}" tabindex="0"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="48" rx="9" fill="#fff" stroke="${C[n.c]}" stroke-width="2"/>
-      <text x="${cx(n)}" y="${n.y + 21}" text-anchor="middle" font-size="13" font-weight="700" fill="#26302a">${esc(n.label)}</text>
-      <text x="${cx(n)}" y="${n.y + 38}" text-anchor="middle" font-size="11" fill="${C[n.c]}">${esc(n.sub)}</text></g>`).join("")}
-  </svg></div><p class="legend2"><i style="background:#2f6f5e"></i>persyaratan wajib <i style="background:#3c8a68"></i>pedoman ISO/BCI <i style="background:#2c4a6e"></i>NIST (pedoman) <i style="background:#c4553f"></i>regulasi</p>
+    ${STD_LINKS.map(([a, b]) => `<line x1="${cx(N[a])}" y1="${cy(N[a])}" x2="${cx(N[b])}" y2="${cy(N[b])}" style="stroke:var(--x-e6dfcd,#b9ae93)" stroke-width="2"/>`).join("")}
+    ${STD_NODES.map((n) => `<g class="node" data-id="${n.id}" tabindex="0"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="48" rx="9" style="fill:var(--x-fff,#fff);stroke:${C[n.c]}" stroke-width="2"/>
+      <text x="${cx(n)}" y="${n.y + 21}" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">${esc(n.label)}</text>
+      <text x="${cx(n)}" y="${n.y + 38}" text-anchor="middle" font-size="11" style="fill:${C[n.c]}">${esc(n.sub)}</text></g>`).join("")}
+  </svg></div><p class="legend2"><i style="background:var(--green)"></i>persyaratan wajib <i style="background:var(--ok)"></i>pedoman ISO/BCI <i style="background:var(--navy)"></i>NIST (pedoman) <i style="background:var(--bad)"></i>regulasi</p>
   <p id="mapInfo" class="mapinfo">Ketuk kotak untuk melihat penjelasannya.</p>`;
   el.querySelectorAll(".node").forEach((g) => (g.onclick = () => { const n = N[g.dataset.id]; $("mapInfo").innerHTML = `<b>${esc(n.label)}</b>: ${esc(n.d)}`; }));
 }
