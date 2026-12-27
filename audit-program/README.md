@@ -3,10 +3,11 @@
 Template audit program generik untuk mengaudit kelangsungan usaha dengan fokus risiko siber. Tidak memuat data klien.
 
 ## File
-- `audit-program-bcp-cyber.xlsx` — versi kerja. Sheet: Petunjuk, Audit Program (90 langkah uji, header beku, filter, daftar pilihan status), Daftar PBC (42 dokumen), Pemetaan ISO-NIST, Regulasi Indonesia (penentuan sektor + register 25 baris), Matriks Notifikasi (batas waktu lapor + hitung selisih jam), Template Temuan (lima unsur + contoh fiktif), Ringkasan (dihitung otomatis), Glosarium, Sumber dan Batasan.
-- `audit-program-bcp-cyber.pdf` — versi cetak lanskap A4, 30 halaman.
+- `audit-program-bcp-cyber.xlsx` — versi kerja. Sheet: Petunjuk, Audit Program (90 langkah uji, header beku, filter, daftar pilihan status), Daftar PBC (42 dokumen), Pemetaan ISO-NIST, Regulasi Indonesia (penentuan sektor + register 25 baris), Matriks Notifikasi (batas waktu lapor + hitung selisih jam), Template Temuan (lima unsur + contoh fiktif), Register Temuan (peringkat risiko otomatis dari dampak x kemungkinan), Data Laporan (angka untuk laporan dan usulan kesimpulan), Ringkasan (dihitung otomatis), Glosarium, Sumber dan Batasan.
+- `audit-program-bcp-cyber.pdf` — versi cetak lanskap A4, 31 halaman.
 - `tabletop/` — kit latihan tabletop: tiga skenario (ransomware, kebocoran data lewat vendor, region cloud padam), 25 inject, versi fasilitator dan peserta, lembar evaluator, log keputusan, hot wash, AAR/IP, umpan balik, daftar hadir. Lihat `tabletop/README.md`.
 - `template-auditee/` — template kerja auditee: Skala Dampak, BIA dengan MTPD otomatis, kalkulator RTO/RPO per sistem, laporan uji restore dengan status RTO/RPO otomatis, kerangka DRP (sheet dan `kerangka-drp.md`). Lihat `template-auditee/README.md`.
+- `laporan-audit/` — template laporan audit Word (ringkasan eksekutif sampai rencana tindak lanjut) dan pratinjau PDF, terhubung dengan sheet Register Temuan dan Data Laporan. Lihat `laporan-audit/README.md`.
 - `regulasi-indonesia.md` — pemetaan regulasi Indonesia dalam bentuk bacaan: penentuan sektor (PSE umum, e-commerce, pembayaran BI, pinjaman daring OJK), register pasal, matriks notifikasi, sumber dan batasan.
 - `src/` — skrip Python yang membuat file di atas (`ap_data.py` dan `ap_regulasi.py` berisi seluruh isi; `build_xlsx.py`, `build_pdf.py`, `build_md_regulasi.py`). Ubah isi di `ap_data.py`, lalu jalankan `python3 src/build_xlsx.py out.xlsx` dan `python3 src/build_pdf.py out.pdf` (butuh openpyxl dan reportlab).
 

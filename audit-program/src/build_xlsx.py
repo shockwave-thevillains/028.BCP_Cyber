@@ -240,6 +240,89 @@ dv3 = DataValidation(type="list", formula1='"Ketidaksesuaian mayor,Ketidaksesuai
 ws.add_data_validation(dv3); dv3.add("B8")
 widths(ws, [24, 45, 55, 40])
 
+# ---------- Register Temuan (v1.1, sumber data laporan)
+ws = wb.create_sheet("Register Temuan")
+title(ws, "Register temuan dan rencana tindak lanjut", "Satu baris per temuan. Peringkat risiko dihitung dari dampak x kemungkinan. Sheet 'Data Laporan' dan template Word di laporan-audit/ memakai kolom ini.")
+cols = ["No", "Judul temuan", "Langkah audit", "Area", "Klasifikasi", "Dampak (1-3)", "Kemungkinan (1-3)", "Skor", "Peringkat risiko",
+        "Kriteria", "Kondisi", "Penyebab", "Akibat", "Rekomendasi", "Tanggapan manajemen", "PIC (jabatan)", "Target selesai",
+        "Batas usulan", "Status", "Ref KK"]
+calc_fill = PatternFill("solid", fgColor="548235")
+header(ws, 4, cols, [in_hdr_fill] * 7 + [calc_fill, calc_fill] + [in_hdr_fill] * 8 + [calc_fill] + [in_hdr_fill] * 2)
+ws.row_dimensions[4].height = 30
+REG0, REG1 = 5, 54
+area_names = list(AREAS.values())
+for r in range(REG0, REG1 + 1):
+    for c in range(1, 21):
+        cell = ws.cell(r, c); cell.font = body; cell.alignment = wrap; cell.border = border
+        cell.fill = in_fill
+    ws.cell(r, 1, r - REG0 + 1).font = bold
+    ws.cell(r, 8, f'=IF(OR(F{r}="",G{r}=""),"",F{r}*G{r})')
+    ws.cell(r, 9, f'=IF(H{r}="","",IF(H{r}>=6,"Tinggi",IF(H{r}>=3,"Sedang","Rendah")))')
+    ws.cell(r, 18, f'=IF(I{r}="","",IF(I{r}="Tinggi","3 bulan",IF(I{r}="Sedang","6 bulan","12 bulan")))')
+    for c in (8, 9, 18):
+        ws.cell(r, c).fill = PatternFill("solid", fgColor="E2EFDA"); ws.cell(r, c).font = bold
+    ws.cell(r, 17).number_format = "dd-mm-yyyy"
+ex = ["CONTOH: Waktu restore database transaksi melebihi RTO", "F06, E03", AREAS["F"], "Ketidaksesuaian minor", 3, 2]
+for c, v in enumerate(ex, 2):
+    ws.cell(REG0, c, v).fill = PatternFill("solid", fgColor="EDEDED")
+for c, k in zip(range(10, 15), ["1. Kriteria", "2. Kondisi", "3. Penyebab", "4. Akibat", "5. Rekomendasi"]):
+    ws.cell(REG0, c, CONTOH_TEMUAN[k]).fill = PatternFill("solid", fgColor="EDEDED")
+ws.cell(REG0, 19, "Terbuka").fill = PatternFill("solid", fgColor="EDEDED")
+ws.cell(REG0, 20, "KK-F06-01").fill = PatternFill("solid", fgColor="EDEDED")
+for rng, f1 in [(f"D{REG0}:D{REG1}", "=" + "'Data Laporan'!$A$30:$A$" + str(29 + len(AREAS))),
+                (f"E{REG0}:E{REG1}", '"Ketidaksesuaian mayor,Ketidaksesuaian minor,OFI,Temuan regulasi"'),
+                (f"F{REG0}:G{REG1}", '"1,2,3"'),
+                (f"S{REG0}:S{REG1}", '"Terbuka,Dalam proses,Selesai,Diterima risikonya"')]:
+    d = DataValidation(type="list", formula1=f1, allow_blank=True); ws.add_data_validation(d); d.add(rng)
+for st, col in [("Tinggi", "FFC7CE"), ("Sedang", "FFEB9C"), ("Rendah", "C6EFCE")]:
+    ws.conditional_formatting.add(f"I{REG0}:I{REG1}", CellIsRule(operator="equal", formula=[f'"{st}"'], fill=PatternFill("solid", fgColor=col)))
+widths(ws, [5, 34, 11, 22, 16, 9, 11, 7, 10, 30, 30, 26, 26, 30, 26, 16, 12, 10, 13, 12])
+ws.freeze_panes = "C5"
+RG = "'Register Temuan'"
+
+# ---------- Data Laporan
+ws = wb.create_sheet("Data Laporan")
+title(ws, "Data untuk laporan audit", "Dihitung otomatis dari Register Temuan dan Audit Program. Salin angka ke template Word (laporan-audit/). Jangan diketik manual.")
+header(ws, 4, ["Peringkat risiko", "Jumlah temuan", "Terbuka", "Selesai"])
+for i, pr in enumerate(["Tinggi", "Sedang", "Rendah"], 5):
+    ws.cell(i, 1, pr).font = bold
+    ws.cell(i, 2, f'=COUNTIF({RG}!$I${REG0}:$I${REG1},A{i})')
+    ws.cell(i, 3, f'=COUNTIFS({RG}!$I${REG0}:$I${REG1},A{i},{RG}!$S${REG0}:$S${REG1},"Terbuka")')
+    ws.cell(i, 4, f'=COUNTIFS({RG}!$I${REG0}:$I${REG1},A{i},{RG}!$S${REG0}:$S${REG1},"Selesai")')
+    for c in range(1, 5): ws.cell(i, c).border = border; ws.cell(i, c).font = body if c > 1 else bold
+ws.cell(8, 1, "Total").font = bold
+for c, L in [(2, "B"), (3, "C"), (4, "D")]:
+    ws.cell(8, c, f"=SUM({L}5:{L}7)").font = bold
+header(ws, 10, ["Klasifikasi", "Jumlah"])
+for i, k in enumerate(["Ketidaksesuaian mayor", "Ketidaksesuaian minor", "OFI", "Temuan regulasi"], 11):
+    ws.cell(i, 1, k).font = bold; ws.cell(i, 2, f'=COUNTIF({RG}!$E${REG0}:$E${REG1},A{i})')
+    ws.cell(i, 1).border = border; ws.cell(i, 2).border = border
+ws.cell(16, 1, "Usulan kesimpulan keseluruhan").font = Font(name=F, bold=True, size=11, color=NAVY)
+ws.cell(17, 1, '=IF(COUNTIFS(' + RG + f'!$I${REG0}:$I${REG1},"Tinggi",' + RG + f'!$E${REG0}:$E${REG1},"Ketidaksesuaian mayor")>0,"Tidak memadai",IF(B5>0,"Perlu perbaikan signifikan",IF(B6>0,"Memadai dengan perbaikan","Memadai")))')
+ws.cell(17, 1).font = Font(name=F, bold=True, size=12, color="C00000")
+ws.cell(18, 1, "Aturan usulan: ada temuan Tinggi yang juga Ketidaksesuaian mayor = Tidak memadai; ada temuan Tinggi = Perlu perbaikan signifikan; ada temuan Sedang = Memadai dengan perbaikan; selain itu Memadai. Ini hanya usulan; kesimpulan akhir adalah pertimbangan profesional auditor.").font = Font(name=F, italic=True, size=9)
+ws.merge_cells("A18:F18"); ws.cell(18, 1).alignment = wrap; ws.row_dimensions[18].height = 40
+ws.cell(20, 1, "Matriks peringkat (dampak x kemungkinan)").font = Font(name=F, bold=True, size=11, color=NAVY)
+header(ws, 21, ["Dampak / Kemungkinan", "1 Jarang", "2 Mungkin", "3 Sering"])
+for i, (d, lab) in enumerate([(3, "3 Tinggi"), (2, "2 Sedang"), (1, "1 Rendah")], 22):
+    ws.cell(i, 1, lab).font = bold; ws.cell(i, 1).border = border
+    for k in (1, 2, 3):
+        sc = d * k; pr = "Tinggi" if sc >= 6 else ("Sedang" if sc >= 3 else "Rendah")
+        cell = ws.cell(i, 1 + k, f"{pr} ({sc})"); cell.border = border; cell.font = body
+        cell.fill = PatternFill("solid", fgColor={"Tinggi": "FFC7CE", "Sedang": "FFEB9C", "Rendah": "C6EFCE"}[pr])
+ws.cell(25, 1, "Batas tindak lanjut usulan: Tinggi 3 bulan, Sedang 6 bulan, Rendah 12 bulan (praktik umum; sesuaikan dengan kebijakan unit audit).").font = Font(name=F, italic=True, size=9)
+header(ws, 29, ["Area", "Langkah", "Sudah diuji", "Sesuai", "Jumlah temuan", "Temuan Tinggi"])
+APr = "'Audit Program'"
+for i, (k, nm) in enumerate(AREAS.items(), 30):
+    ws.cell(i, 1, nm).font = body
+    ws.cell(i, 2, f'=COUNTIF({APr}!$C$2:$C${last},A{i})')
+    ws.cell(i, 3, f'=B{i}-COUNTIFS({APr}!$C$2:$C${last},A{i},{APr}!$N$2:$N${last},"Belum diuji")')
+    ws.cell(i, 4, f'=COUNTIFS({APr}!$C$2:$C${last},A{i},{APr}!$N$2:$N${last},"Sesuai")')
+    ws.cell(i, 5, f'=COUNTIF({RG}!$D${REG0}:$D${REG1},A{i})')
+    ws.cell(i, 6, f'=COUNTIFS({RG}!$D${REG0}:$D${REG1},A{i},{RG}!$I${REG0}:$I${REG1},"Tinggi")')
+    for c in range(1, 7): ws.cell(i, c).border = border
+widths(ws, [48, 14, 14, 12, 14, 14])
+
 # ---------- Ringkasan
 ws = wb.create_sheet("Ringkasan")
 title(ws, "Ringkasan otomatis", "Dihitung dari sheet Audit Program (kolom Area, Label, Status). Jangan diketik manual.")

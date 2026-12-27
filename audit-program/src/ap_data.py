@@ -733,6 +733,7 @@ PETUNJUK = [
 ("Langkah 4. Catat", "Isi 'Hasil uji' dengan fakta (apa yang dilihat, sampel mana, angka). Pilih 'Status' dari daftar. Isi 'Ref KK' dengan nomor kertas kerja dan lokasi bukti."),
 ("Langkah 5. Temuan", "Untuk status Ketidaksesuaian atau OFI, tulis temuan di sheet 'Template Temuan' dengan lima unsur: kriteria, kondisi, penyebab, akibat, rekomendasi."),
 ("Langkah 6. Ringkas", "Sheet 'Ringkasan' menghitung otomatis jumlah langkah per area dan status."),
+("Langkah 7. Laporan", "Pindahkan setiap temuan ke sheet 'Register Temuan' (satu baris per temuan, isi dampak dan kemungkinan 1-3). Sheet 'Data Laporan' menghitung jumlah per peringkat, per area, dan usulan kesimpulan. Pakai template Word di folder laporan-audit/ untuk menyusun laporan."),
 ("Label kewajiban", "Wajib = klausul 'shall' standar bersertifikasi atau kewajiban hukum. Wajib-SoA = kontrol Annex A ISO 27001, wajib bila tidak dikecualikan dengan alasan di SoA. Best practice = pedoman; tidak bisa jadi ketidaksesuaian sendiri, jadikan OFI kecuali kebijakan/kontrak/regulator mewajibkan."),
 ("Jenis uji", "Inquiry (bertanya) < Inspeksi (periksa dokumen) < Observasi (amati langsung) < Reperformance (ulang sendiri). Jangan menyimpulkan hanya dari inquiry."),
 ("Prinsip bukti", "Minta ekspor langsung dari sistem, bukan tangkapan layar pilihan auditee. Auditor memilih sampel sendiri. Catat tanggal dan sumber setiap bukti."),
