@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="css/tema.css">
+<script src="js/tema.js"></script>
 <title>Jalur Belajar BCP Cyber dari Nol</title>
 <link rel="stylesheet" href="css/belajar.css">
 <link rel="stylesheet" href="css/kamus.css">
@@ -10,7 +13,7 @@
 <body>
 <header>
   <div class="hl"><a href="index.html" class="home">← BCP Quest</a><h1>Jalur Belajar BCP Cyber</h1><small>dari nol sampai bisa menulis temuan audit</small></div>
-  <div id="prog" class="prog"></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" data-tema-slot><div id="prog" class="prog"></div></div>
 </header>
 <nav id="tabs" class="tabs">
   <button data-v="jalur" class="on">Jalur</button>
@@ -18,6 +21,7 @@
   <button data-v="temuan">Latihan temuan</button>
   <button data-v="peta">Peta standar</button>
   <a href="simulasi-3d.html">Maket 3D →</a>
+  <a href="alur-insiden.html" class="alt">Bab 5: Alur Insiden →</a>
 </nav>
 <main id="app"></main>
 <footer><p>Isi standar diparafrasekan, bukan kutipan teks resmi. Perusahaan contoh fiktif. Progres tersimpan di browser ini saja. <button id="reset" class="link">Hapus progres</button></p></footer>

@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="css/tema.css">
+<script src="js/tema.js"></script>
 <title>BCP Quest: Bertahan dari Serangan Siber</title>
 <style>
 :root{
-  --bg:#f5f0e4;--panel:#fffdf7;--panel2:#f1ebdc;--ink:#26302a;--muted:#6b7366;--line:#e2d9c4;
+  --bg:var(--x-f5f0e4,#f5f0e4);--panel:var(--x-fffdf7,#fffdf7);--panel2:var(--x-f1ebdc,#f1ebdc);--ink:var(--x-26302a,#26302a);--muted:var(--x-6b7366,#6b7366);--line:var(--x-e2d9c4,#e2d9c4);
   --wajib:#c4553f;--soa:#c98a1b;--bp:#3c8a68;--accent:#2f6f5e;--ok:#3c8a68;--bad:#c4553f;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-header{padding:16px 20px;background:linear-gradient(135deg,#e3eedd,#f5f0e4);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:16px 20px;background:linear-gradient(135deg,var(--x-e3eedd,#e3eedd),var(--x-f5f0e4,#f5f0e4));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{font-size:1.2rem;margin:0}
 header .sub{color:var(--muted);font-size:.85rem}
 .score{background:var(--panel2);padding:6px 12px;border-radius:999px;font-weight:600}
@@ -31,20 +34,20 @@ button.primary{background:var(--accent);color:#fff;font-weight:700;border:none}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;color:#fff}
 .t-wajib{background:var(--wajib)}.t-soa{background:var(--soa)}.t-bp{background:var(--bp)}
-.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f7f2e6;border-left:4px solid var(--accent)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--x-f7f2e6,#f7f2e6);border-left:4px solid var(--accent)}
 .feedback.good{border-color:var(--ok)}.feedback.bad{border-color:var(--bad)}
 .meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
 .meter{background:var(--panel2);border-radius:10px;padding:10px}
 .meter .lbl{font-size:.78rem;color:var(--muted)}
 .meter .val{font-size:1.15rem;font-weight:700}
-.bar{height:8px;background:#e6dfcd;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar{height:8px;background:var(--x-e6dfcd,#e6dfcd);border-radius:99px;overflow:hidden;margin-top:6px}
 .bar>div{height:100%;background:var(--ok);transition:width .4s}
 .clock{font-family:ui-monospace,monospace;color:var(--soa)}
 .muted{color:var(--muted)}
 .ref{font-size:.82rem;color:var(--muted);margin-top:6px}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
 td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.progress{height:6px;background:#e6dfcd;border-radius:99px;margin:8px 0 14px}
+.progress{height:6px;background:var(--x-e6dfcd,#e6dfcd);border-radius:99px;margin:8px 0 14px}
 .progress>div{height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.85rem}
 .hidden{display:none}
@@ -58,7 +61,7 @@ a{color:var(--accent)}
     <h1>BCP Quest: Bertahan dari Serangan Siber</h1>
     <div class="sub">Belajar BCP cyber ala ISO dan NIST, untuk pemula</div>
   </div>
-  <div class="score" id="scoreBox">Skor: 0</div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" data-tema-slot><div class="score" id="scoreBox">Skor: 0</div></div>
 </header>
 <main id="app"></main>
 
@@ -176,6 +179,7 @@ function home(){
     ${chap("sim","Bab 2: Simulasi Ransomware","Jadi koordinator BCM. Kejar RTO 8 jam.",d.sim)}
     ${chap("audit","Bab 3: Mode Auditor",AUDIT.length+" bukti audit. Sesuai, ketidaksesuaian, atau OFI?",d.audit)}
     <a class="card chapter" href="simulasi-3d.html" style="text-decoration:none;color:inherit;display:block"><div class="badge">Baru · 3D</div><h3>Bab 4: Maket BCP Siber 3D</h3><div class="muted">Kompleks perusahaan aplikasi digital (fiktif). Atur kebijakan, jalankan skenario, lihat proses mana yang lewat RTO.</div></a>
+    <a class="card chapter" href="alur-insiden.html" style="text-decoration:none;color:inherit;display:block"><div class="badge">Baru · Alur langkah demi langkah</div><h3>Bab 5: Penjelajah Alur Insiden</h3><div class="muted">5 skenario (ransomware, cloud padam, kebocoran data, vendor gagal, rilis crash). Putar tiap insiden, lihat siapa bergerak ke mana, dan rujukan ISO, NIST, serta UU PDP di setiap kejadian.</div></a>
   </div>
   <div class="row"><button onclick="if(confirm('Hapus semua progres?')){st={score:0,done:{}};save();home();}">Reset progres</button></div>
   <p class="ref">Konten berdasarkan ISO 22301:2019 (+Amd 1:2024), ISO/IEC 27001:2022, ISO/IEC 27031:2025, NIST SP 800-34 Rev.1, NIST CSF 2.0, NIST SP 800-184, NIST SP 800-61 Rev.3. Isi requirement ISO diparafrasekan, bukan kutipan teks resmi. Perusahaan di simulasi fiktif. Analisis lengkap: <a href="https://github.com/shockwave-thevillains/028.BCP_Cyber/blob/main/analisis-requirement.md" target="_blank" rel="noopener">analisis-requirement.md</a>.</p>`;

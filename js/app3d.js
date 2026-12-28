@@ -364,6 +364,16 @@ $("btnLight").onclick = () => {
   scene.background.setHex(L.bg); scene.fog.color.setHex(L.bg); sun.color.setHex(L.sun); sun.intensity = L.sunI; hemi.intensity = L.hemi;
   $("btnLight").textContent = S.day ? "☀ Siang" : "☾ Malam";
 };
+// ikut tombol tema terang/gelap (js/tema.js): tema gelap = latar maket gelap, cahaya sedikit diredupkan
+const DARK_BG = 0x111a24;
+const syncTema = () => {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark", L = S.day ? DAY : NIGHT;
+  scene.background.setHex(dark ? DARK_BG : L.bg); scene.fog.color.setHex(dark ? DARK_BG : L.bg);
+  hemi.intensity = dark ? L.hemi * 0.8 : L.hemi;
+};
+const _lightBtn = $("btnLight").onclick;
+$("btnLight").onclick = () => { _lightBtn(); syncTema(); };
+window.addEventListener("temachange", syncTema); syncTema();
 $("btnPanel").onclick = () => { $("simPanel").classList.toggle("hidden"); resize(); };
 document.querySelectorAll("#tabs button").forEach((b) => {
   b.onclick = () => { S.filter = b.dataset.f; document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b)); update(); };
