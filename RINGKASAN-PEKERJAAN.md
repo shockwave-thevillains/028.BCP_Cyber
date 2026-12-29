@@ -33,7 +33,7 @@ Ringkasan semua yang sudah dibangun di repo ini (26–28 Desember 2026). Semua i
 
 ## Masih terbuka (menunggu Master)
 - **Sektor klien** belum disebut, jadi pemetaan regulasi masih per sektor umum.
-- **Status PBI 23/6/2021** setelah PBI 10/2025 dan **POJK 4/POJK.05/2021** belum dipastikan dari teks resmi.
+- **PBI 23/6/2021**: tercatat Berlaku (BI, JDIH BPK, dicek 29 Des 2026); PBI 10/2025 hanya mencabut PBI 22/23/2020 menurut JDIH BPK, tetapi teks ketentuan penutupnya belum terbaca, jadi pasal yang tergantikan belum pasti. **POJK 4/POJK.05/2021**: Berlaku, tanpa pengganti (JDIH BPK).
 - Tanggal berlaku PP 33/2026 (16 Januari 2027) masih dari sumber sekunder.
 - Teks ISO belum dicocokkan dengan dokumen resmi (berbayar).
 - Tampilan di Android dan sebagian render 3D belum diuji langsung; uji dilakukan dengan Node dan DOM tiruan.
