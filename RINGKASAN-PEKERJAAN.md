@@ -17,6 +17,7 @@ Ringkasan semua yang sudah dibangun di repo ini (26–28 Desember 2026). Semua i
 
 ### Paket audit (`audit-program/`)
 - `audit-program-bcp-cyber.xlsx` + `.pdf` — **90 langkah uji** dalam 13 area (A–M, area M = regulasi Indonesia), 42 item PBC, pemetaan ISO-NIST, register temuan berperingkat risiko, data laporan otomatis.
+- `kpi-kri-bcms.md` — **18 indikator** (12 KPI, 6 KRI) pemantauan BCMS siber untuk klausul 9.1, ambang berlabel usulan praktik baik, dan 5 langkah uji audit 9.1 (30 Des 2026).
 - `regulasi-indonesia.md` — pemetaan UU PDP, PP 71/2019, PP 80/2019, PP 33/2026, PBI 2/2024, PBI 10/2025 jo. PADG 32/2025, PBI 23/6/2021, POJK 4/2021, POJK 40/2024, BSSN; matriks notifikasi insiden per sektor.
 - `tabletop/` — kit latihan tabletop: Excel 11 sheet, PDF fasilitator dan PDF peserta, 3 skenario (ransomware, vendor bocor, region padam).
 - `template-auditee/` — template kerja auditee: skala dampak, BIA dengan MTPD otomatis, kalkulator RTO/RPO, laporan uji restore, kerangka DRP.

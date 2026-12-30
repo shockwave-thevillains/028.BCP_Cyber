@@ -8,6 +8,7 @@ Template audit program generik untuk mengaudit kelangsungan usaha dengan fokus r
 - `tabletop/` — kit latihan tabletop: tiga skenario (ransomware, kebocoran data lewat vendor, region cloud padam), 25 inject, versi fasilitator dan peserta, lembar evaluator, log keputusan, hot wash, AAR/IP, umpan balik, daftar hadir. Lihat `tabletop/README.md`.
 - `template-auditee/` — template kerja auditee: Skala Dampak, BIA dengan MTPD otomatis, kalkulator RTO/RPO per sistem, laporan uji restore dengan status RTO/RPO otomatis, kerangka DRP (sheet dan `kerangka-drp.md`). Lihat `template-auditee/README.md`.
 - `laporan-audit/` — template laporan audit Word (ringkasan eksekutif sampai rencana tindak lanjut) dan pratinjau PDF, terhubung dengan sheet Register Temuan dan Data Laporan. Lihat `laporan-audit/README.md`.
+- `kpi-kri-bcms.md` — 12 KPI dan 6 KRI untuk memantau BCMS siber (definisi, rumus, sumber bukti, ambang usulan praktik baik, rujukan ISO 22301 9.1/8.6 dan NIST CSF 2.0) plus 5 langkah uji audit klausul 9.1 yang melengkapi langkah L02.
 - `regulasi-indonesia.md` — pemetaan regulasi Indonesia dalam bentuk bacaan: penentuan sektor (PSE umum, e-commerce, pembayaran BI, pinjaman daring OJK), register pasal, matriks notifikasi, sumber dan batasan.
 - `src/` — skrip Python yang membuat file di atas (`ap_data.py` dan `ap_regulasi.py` berisi seluruh isi; `build_xlsx.py`, `build_pdf.py`, `build_md_regulasi.py`). Ubah isi di `ap_data.py`, lalu jalankan `python3 src/build_xlsx.py out.xlsx` dan `python3 src/build_pdf.py out.pdf` (butuh openpyxl dan reportlab).
 
